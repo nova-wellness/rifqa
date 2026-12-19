@@ -394,12 +394,12 @@ h1,h2,h3{font-family:var(--f-display);letter-spacing:-.3px}
 .rail-more{margin-inline-start:auto;font-size:.8rem;font-weight:600;color:var(--accent);text-decoration:none;
   display:inline-flex;align-items:center;gap:3px;min-height:44px;padding:0 2px}
 .rail-more svg{width:15px;height:15px}
-.rail-scroll{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;
+.rail-scroll{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline-start:18px;
   margin:0 -18px;padding:6px 18px 10px;scrollbar-width:none}
 .rail-scroll::-webkit-scrollbar{display:none}
 
 /* ---- poster: photograph + type ---- */
-.poster{position:relative;flex:0 0 auto;width:158px;aspect-ratio:2/3;border-radius:18px;overflow:hidden;
+.poster{position:relative;flex:0 0 auto;width:170px;aspect-ratio:2/3;border-radius:18px;overflow:hidden;
   display:block;background:var(--deep);box-shadow:0 4px 10px rgba(6,43,51,.10),0 18px 34px rgba(6,43,51,.16);
   scroll-snap-align:start;text-decoration:none;isolation:isolate;transition:transform .18s var(--ease)}
 .poster:active{transform:scale(.978)}
@@ -547,4 +547,5 @@ html[data-theme="night"] .btn.ghostlight{color:#EAFBFA}
 .offer-hero .offer-badge{margin-bottom:2px}
 .poster.v-top .poster-veil{background:linear-gradient(180deg,rgba(3,20,25,.92) 0%,rgba(3,20,25,.62) 46%,rgba(3,20,25,.10) 82%)}
 .hero-media img{object-position:center 58%}
-.hero{min-height:clamp(240px,calc(100vh - 505px),340px);min-height:clamp(240px,calc(100dvh - 505px),340px)}
+.hero{min-height:clamp(240px,calc(100vh - 523px),321px);min-height:clamp(240px,calc(100dvh - 523px),321px)}
+@media (max-height:780px){.poster{width:152px}}
