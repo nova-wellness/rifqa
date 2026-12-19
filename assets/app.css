@@ -224,7 +224,7 @@ html[data-theme="contrast"] .lang-seg button.on{background:var(--turq);color:#06
 html[data-theme="contrast"] .nav a.on{color:var(--turq)}
 .nav a.on::before{content:"";position:absolute;top:7px;width:26px;height:3px;border-radius:99px;background:currentColor}
 .toast{position:fixed;z-index:90;inset-inline:0;bottom:calc(var(--nav-h) + 18px);margin:0 auto;width:max-content;max-width:90%;
-  background:#0E3B3A;color:#F3FBF9;padding:11px 18px;border-radius:99px;font-size:.85rem;font-weight:500;
+  background:#26311A;color:#F7F3E2;padding:11px 18px;border-radius:99px;font-size:.85rem;font-weight:500;
   box-shadow:0 12px 30px rgba(0,0,0,.2);opacity:0;transform:translateY(10px);
   transition:opacity .2s var(--ease),transform .2s var(--ease);pointer-events:none}
 .toast.show{opacity:1;transform:none}
@@ -374,7 +374,7 @@ html[data-theme="night"] .card,html[data-theme="night"] .quick a,html[data-theme
 .poster-body{padding:10px 12px 12px}
 .poster-t{font-weight:600;font-size:.9rem;line-height:1.25;color:var(--ink)}
 .poster-s{font-size:.72rem;color:var(--ink-3);margin-top:3px;line-height:1.35}
-.poster-note{position:absolute;top:32px;inset-inline-start:8px;background:rgba(8,13,20,.45);color:#F7F3E2;font-size:.6rem;padding:3px 7px;border-radius:99px;backdrop-filter:blur(4px)}
+.poster-note{position:absolute;top:34px;inset-inline-start:8px;background:rgba(8,13,20,.55);color:#F7F3E2;font-size:.68rem;font-weight:600;padding:4px 9px;border-radius:99px;backdrop-filter:blur(4px);white-space:nowrap}
 .poster.wide{width:auto;flex:1 0 84%}
 .poster.wide .poster-art{height:132px}
 
