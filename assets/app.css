@@ -374,6 +374,7 @@ html[data-theme="night"] .card,html[data-theme="night"] .quick a,html[data-theme
 .poster-body{padding:10px 12px 12px}
 .poster-t{font-weight:600;font-size:.9rem;line-height:1.25;color:var(--ink)}
 .poster-s{font-size:.72rem;color:var(--ink-3);margin-top:3px;line-height:1.35}
+.poster-note{position:absolute;top:32px;inset-inline-start:8px;background:rgba(8,13,20,.45);color:#F7F3E2;font-size:.6rem;padding:3px 7px;border-radius:99px;backdrop-filter:blur(4px)}
 .poster.wide{width:auto;flex:1 0 84%}
 .poster.wide .poster-art{height:132px}
 
@@ -393,8 +394,11 @@ html[data-theme="night"] .card,html[data-theme="night"] .quick a,html[data-theme
 .shape-diamond{border-radius:14px;transform:rotate(0deg)}
 .bg-olive{background:linear-gradient(140deg,#4E5B2F,#2F3A1C)}
 .bg-gold{background:linear-gradient(140deg,#D7B14A,#B98F1C);color:#241B00}
-.bg-plum{background:linear-gradient(140deg,#7C6BA6,#4E4275)}
-.bg-sky{background:linear-gradient(140deg,#4E7A9E,#2C4A66)}
+.bg-plum{background:linear-gradient(140deg,#C9A227,#8C6E10)}
+.bg-deep{background:linear-gradient(140deg,#3E4A26,#232B14)}
+.bg-moss{background:linear-gradient(140deg,#7C8F4A,#4E5B2F)}
+.bg-sand{background:linear-gradient(140deg,#C9BC96,#9C8F63);color:#2A2415}
+.bg-cream{background:linear-gradient(140deg,#EFE7D2,#D8CBA9);color:#3A3320}
 .bg-terra{background:linear-gradient(140deg,#CE6A50,#9E4230)}
 .bg-sage{background:linear-gradient(140deg,#8FA65A,#5F7334)}
 
@@ -410,7 +414,7 @@ html[data-theme="night"] .card,html[data-theme="night"] .quick a,html[data-theme
 /* offer pages */
 .offer-hero{position:relative;border-radius:26px;padding:22px 20px;color:#fff;overflow:hidden;box-shadow:var(--shadow-lg)}
 .offer-hero.bg-sage{background:linear-gradient(150deg,#7E9350 0%,#4E5B2F 60%,#2F3A1C 100%)}
-.offer-hero.bg-plum{background:linear-gradient(150deg,#8E7BB0 0%,#5F4A78 60%,#3A2C4C 100%)}
+.offer-hero.bg-gold-hero{background:linear-gradient(150deg,#D7B14A 0%,#B98F1C 60%,#8C6E10 100%)}
 .offer-badge{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);color:#FFF8E2;
   font-size:.72rem;font-weight:700;padding:5px 12px;border-radius:99px}
 .offer-t{font-size:1.5rem;font-weight:700;margin-top:12px;letter-spacing:-.3px}
