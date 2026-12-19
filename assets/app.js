@@ -251,6 +251,8 @@ ar: {
   posterSupport: 'الدعم النفسي', posterSupportS: 'توعية ومهارات تعامل',
   posterVisit: 'زيارة الطبيب', posterVisitS: 'ملخص من سجلاتك',
   offBadgeNote: 'التفاصيل على واتساب',
+  bigLog: 'تسجيل', bigMap: 'الجسم', bigPatterns: 'الأنماط', bigNutrition: 'التغذية', bigSupport: 'الدعم', bigVisit: 'الزيارة',
+  railCareTag: 'برامج دكتورة نون', railTodayTag: 'متابعة سريعة', railToolsTag: 'كل أدواتك',
   adLabel: 'إعلان', adTitle: 'مساحة إعلانية', adText: 'مكان متاح لعيادة أو معمل أو مختص.',
   adCta: 'للاستفسار عن الإعلان', adWa: 'واتساب',
   toolVisit: 'زيارة الطبيب', toolVisitS: 'ملخص تقرأيه أو توريه للطبيب',
@@ -315,6 +317,8 @@ en: {
   posterSupport: 'Psychological support', posterSupportS: 'awareness and coping skills',
   posterVisit: 'Doctor visit', posterVisitS: 'a summary from your records',
   offBadgeNote: 'Details on WhatsApp',
+  bigLog: 'Log', bigMap: 'Body', bigPatterns: 'Patterns', bigNutrition: 'Nutrition', bigSupport: 'Support', bigVisit: 'Visit',
+  railCareTag: "Dr. Nour's programmes", railTodayTag: 'quick tracking', railToolsTag: 'all your tools',
   adLabel: 'Ad', adTitle: 'Advertising space', adText: 'Available for a clinic, lab or practitioner.',
   adCta: 'Ask about this space', adWa: 'WhatsApp',
   toolVisit: 'Doctor visit', toolVisitS: 'a summary to read out or hand over',
@@ -436,14 +440,14 @@ function toast(msg) {
   el.textContent = msg; el.classList.add('show');
   clearTimeout(toastTimer); toastTimer = setTimeout(function () { el.classList.remove('show'); }, 1700);
 }
-function sevColor(n) { return n >= 7 ? '#C4533F' : n >= 4 ? '#D9922F' : '#4FA79B'; }
+function sevColor(n) { return n >= 7 ? '#D9614F' : n >= 4 ? '#1D9BD1' : '#4FB8B4'; }
 function sevClass(n) { return n >= 7 ? 'sev-high' : n >= 4 ? 'sev-mid' : 'sev-low'; }
 function scaleHTML(name, value, opts) {
   opts = opts || {};
   var h = '<div class="scale" role="group" aria-label="' + esc(opts.label || name) + '">';
   for (var i = 0; i <= 10; i++) {
     h += '<button type="button" data-act="set" data-field="' + name + '" data-val="' + i + '"' +
-      (value === i ? ' class="on" style="--sc:' + sevColor(i) + '"' : '') +
+      (value === i ? ' class="on"' : '') +
       ' aria-pressed="' + (value === i) + '">' + i + '</button>';
   }
   return h + '</div>';
@@ -557,7 +561,7 @@ function bodySVG(side) {
 }
 
 /* ---------- shared chrome ---------- */
-var MARK = '<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="7.2" stroke="#EAF5F2" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="31 15" transform="rotate(-35 12 12)"/><circle cx="12" cy="12" r="2.5" fill="#B7A8D9"/></svg>';
+var MARK = '<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="7.2" stroke="#EAF5F2" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="31 15" transform="rotate(-35 12 12)"/><circle cx="12" cy="12" r="2.5" fill="#9FE3D6"/></svg>';
 function header() {
   return '<div class="topbar"><div class="brand"><div class="brand-mark">' + MARK + '</div>' +
     '<div><div class="brand-name">' + t('appName') + '</div><div class="brand-sub">' + t('tagline') + '</div></div></div>' +
@@ -585,26 +589,81 @@ function isStandalone() {
 /* ---------- home (v2 shell) ---------- */
 var WA = '201060713242';
 function waLink(text) { return 'https://wa.me/' + WA + '?text=' + encodeURIComponent(text); }
-function art(kind, c1, c2) {
-  var id = 'g' + Math.random().toString(36).slice(2, 8);
-  var m = {
-    log: '<g stroke="rgba(255,255,255,.8)" stroke-width="4.5" stroke-linecap="round"><path d="M34 62h62"/><path d="M34 82h44"/><path d="M34 102h54"/></g><circle cx="106" cy="40" r="13" fill="rgba(255,255,255,.22)"/>',
-    map: '<circle cx="70" cy="40" r="13" fill="rgba(255,255,255,.85)"/><path d="M70 55c-13 0-20 8-20 22v26c0 8 4 12 9 12h22c5 0 9-4 9-12V77c0-14-7-22-20-22z" fill="rgba(255,255,255,.75)"/><circle cx="52" cy="96" r="9" fill="rgba(196,85,63,.9)"/>',
-    patterns: '<g fill="rgba(255,255,255,.8)"><rect x="30" y="92" width="16" height="38" rx="6"/><rect x="56" y="66" width="16" height="64" rx="6"/><rect x="82" y="80" width="16" height="50" rx="6"/><rect x="108" y="52" width="16" height="78" rx="6"/></g>',
-    flare: '<path d="M70 34c14 12 22 22 22 34a22 22 0 0 1-44 0c0-12 8-22 22-34z" fill="rgba(255,255,255,.85)"/><circle cx="70" cy="80" r="9" fill="rgba(196,85,63,.95)"/>',
-    nutrition: '<path d="M46 106c0-30 18-48 48-48 0 32-18 48-48 48z" fill="rgba(255,255,255,.85)"/><path d="M46 106c12-18 24-28 40-36" stroke="rgba(47,58,28,.45)" stroke-width="4" fill="none" stroke-linecap="round"/>',
-    support: '<path d="M70 112s-30-17-30-38a17 17 0 0 1 30-10 17 17 0 0 1 30 10c0 21-30 38-30 38z" fill="rgba(255,255,255,.85)"/>',
-    visit: '<rect x="42" y="36" width="56" height="80" rx="10" fill="rgba(255,255,255,.85)"/><g stroke="rgba(47,58,28,.5)" stroke-width="4" stroke-linecap="round"><path d="M54 58h32"/><path d="M54 74h24"/><path d="M54 90h28"/></g>'
+function art(kind, c1, c2, bigWord, tag, wm, idx) {
+  var id = 'p' + Math.random().toString(36).slice(2, 8);
+  var shadow = '<filter id="sh' + id + '" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#06222B" flood-opacity=".45"/></filter>';
+  var grain = '<filter id="gr' + id + '"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>';
+  var defs = '<defs><linearGradient id="' + id + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + c1 + '"/><stop offset="1" stop-color="' + c2 + '"/></linearGradient>' +
+    '<radialGradient id="b' + id + '" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".55"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>' +
+    '<radialGradient id="c' + id + '" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="' + c1 + '" stop-opacity=".85"/><stop offset="1" stop-color="' + c1 + '" stop-opacity="0"/></radialGradient>' +
+    shadow + grain + '</defs>';
+
+  // layered light blobs (gradient-mesh feel)
+  var blobs = '<circle cx="152" cy="34" r="96" fill="url(#b' + id + ')" opacity=".55"/>' +
+    '<circle cx="26" cy="196" r="92" fill="url(#c' + id + ')" opacity=".7"/>' +
+    '<circle cx="118" cy="150" r="70" fill="url(#b' + id + ')" opacity=".18"/>';
+
+  var ink = 'rgba(255,255,255,.92)', ink2 = 'rgba(255,255,255,.42)';
+  var comp = {
+    // sun arcs rising from the bottom, layered rings
+    log: '<g fill="none" stroke="' + ink + '" stroke-linecap="round">' +
+      '<path d="M10 150a90 90 0 0 1 180 0" stroke-width="1.4" opacity=".5"/>' +
+      '<path d="M34 150a66 66 0 0 1 132 0" stroke-width="1.4" opacity=".38"/>' +
+      '<path d="M58 150a42 42 0 0 1 84 0" stroke-width="1.4" opacity=".28"/></g>' +
+      '<circle cx="100" cy="150" r="26" fill="#FFFFFF" opacity=".92"/>' +
+      '<circle cx="100" cy="150" r="40" fill="none" stroke="' + ink2 + '" stroke-width="1" stroke-dasharray="2 5"/>' +
+      '<g stroke="' + ink + '" stroke-width="2.6" stroke-linecap="round" opacity=".85"><path d="M100 150v-14"/><path d="M100 150h11"/></g>',
+    // topographic contours + a spine of dots and one marked point
+    map: '<g fill="none" stroke="' + ink + '" stroke-width="1.3">' +
+      '<ellipse cx="100" cy="92" rx="74" ry="58" opacity=".30"/><ellipse cx="100" cy="92" rx="58" ry="44" opacity=".42"/>' +
+      '<ellipse cx="100" cy="92" rx="42" ry="31" opacity=".55"/><ellipse cx="100" cy="92" rx="26" ry="19" opacity=".7"/></g>' +
+      '<path d="M100 34c-16 0-24 10-24 26v30c0 9 5 14 11 14h26c6 0 11-5 11-14V60c0-16-8-26-24-26z" fill="none" stroke="' + ink + '" stroke-width="1.8" opacity=".9"/>' +
+      '<circle cx="86" cy="84" r="7.5" fill="#FF7A66"/><circle cx="86" cy="84" r="14" fill="none" stroke="#FF7A66" stroke-width="1.4" opacity=".55"/>',
+    // area chart with layered waves
+    patterns: '<path d="M8 138c26-4 34-30 56-30s30 22 52 22 32-26 52-30 24 4 28 6v50H8z" fill="#FFFFFF" opacity=".16"/>' +
+      '<path d="M8 138c26-4 34-30 56-30s30 22 52 22 32-26 52-30 24 4 28 6" fill="none" stroke="' + ink + '" stroke-width="2.4" stroke-linecap="round"/>' +
+      '<path d="M8 160c30 6 40-10 62-10s28 14 50 14 34-16 56-16" fill="none" stroke="' + ink + '" stroke-width="1.2" opacity=".45" stroke-linecap="round"/>' +
+      '<g fill="#FFFFFF"><circle cx="64" cy="108" r="3.4"/><circle cx="116" cy="130" r="3.4"/><circle cx="168" cy="100" r="3.4"/></g>',
+    // botanical line work with layered leaves
+    nutrition: '<g stroke="' + ink + '" fill="none" stroke-width="1.6" stroke-linecap="round">' +
+      '<path d="M100 172c0-52 22-82 62-92" opacity=".9"/>' +
+      '<path d="M100 172c0-46-20-74-58-84" opacity=".7"/>' +
+      '<path d="M118 118c14-2 26-10 32-22-14-2-26 4-32 22z" fill="#FFFFFF" fill-opacity=".28"/>' +
+      '<path d="M84 126c-14-4-24-14-28-26 14 0 24 8 28 26z" fill="#FFFFFF" fill-opacity=".22"/>' +
+      '<path d="M112 92c10-6 20-18 22-30-14 2-22 12-22 30z" fill="#FFFFFF" fill-opacity=".2"/></g>' +
+      '<g fill="' + ink + '" opacity=".8"><circle cx="132" cy="150" r="2.6"/><circle cx="70" cy="158" r="2.2"/><circle cx="148" cy="128" r="2"/></g>',
+    // two overlapping circles, soft blend, small heart in the join
+    support: '<circle cx="76" cy="104" r="46" fill="#FFFFFF" opacity=".22"/><circle cx="126" cy="104" r="46" fill="#FFFFFF" opacity=".22"/>' +
+      '<circle cx="76" cy="104" r="46" fill="none" stroke="' + ink + '" stroke-width="1.4" opacity=".65"/>' +
+      '<circle cx="126" cy="104" r="46" fill="none" stroke="' + ink + '" stroke-width="1.4" opacity=".65"/>' +
+      '<path d="M101 122s-17-10-17-22a9.6 9.6 0 0 1 17-5.6A9.6 9.6 0 0 1 118 100c0 12-17 22-17 22z" fill="#FFFFFF" opacity=".95"/>',
+    // stacked document panels at angles + orbit ring
+    visit: '<g transform="rotate(-9 100 110)"><rect x="56" y="52" width="86" height="104" rx="14" fill="#FFFFFF" opacity=".16"/></g>' +
+      '<g transform="rotate(4 100 110)"><rect x="60" y="46" width="86" height="104" rx="14" fill="#FFFFFF" opacity=".22"/></g>' +
+      '<g transform="rotate(-2 100 110)"><rect x="64" y="40" width="86" height="104" rx="14" fill="#FFFFFF" opacity=".92"/>' +
+      '<g stroke="' + c2 + '" stroke-width="2.4" stroke-linecap="round" opacity=".55"><path d="M78 66h58"/><path d="M78 84h40"/><path d="M78 102h48"/></g>' +
+      '<circle cx="128" cy="122" r="10" fill="' + c1 + '"/><path d="M123 122l4 4 7-8" stroke="#FFFFFF" stroke-width="2.2" fill="none" stroke-linecap="round"/></g>' +
+      '<ellipse cx="100" cy="112" rx="82" ry="58" fill="none" stroke="' + ink2 + '" stroke-width="1" stroke-dasharray="3 6" transform="rotate(-18 100 112)"/>'
   }[kind] || '';
-  return '<svg viewBox="0 0 140 158" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="' + id + '" x1="0" y1="0" x2="1" y2="1">' +
-    '<stop offset="0" stop-color="' + c1 + '"/><stop offset="1" stop-color="' + c2 + '"/></linearGradient></defs>' +
-    '<rect width="140" height="158" fill="url(#' + id + ')"/>' +
-    '<circle cx="118" cy="20" r="42" fill="rgba(255,255,255,.10)"/>' + m + '</svg>';
+
+  var text = '<g filter="url(#sh' + id + ')"><text x="184" y="204" text-anchor="start" direction="rtl" font-family="PlexAr,sans-serif" font-weight="700" font-size="32" fill="#FFFFFF">' + esc(bigWord) + '</text>' +
+    (tag ? '<text x="184" y="226" text-anchor="start" direction="rtl" font-family="PlexAr,sans-serif" font-weight="500" font-size="11.5" fill="rgba(255,255,255,.85)">' + esc(tag) + '</text>' : '') + '</g>';
+
+  return '<svg viewBox="0 0 200 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' + defs +
+    '<rect width="200" height="250" fill="url(#' + id + ')"/>' + blobs + comp +
+    '<rect width="200" height="250" filter="url(#gr' + id + ')" opacity=".08"/>' +
+    '<path d="M-20 236L120 -20h58L38 236z" fill="#FFFFFF" opacity=".05"/>' +
+    '<path d="M-20 258L150 -20h26L6 258z" fill="#FFFFFF" opacity=".035"/>' +
+    '<rect x="16" y="16" width="26" height="2" rx="1" fill="rgba(255,255,255,.55)"/>' +
+    (idx ? '<text x="16" y="38" direction="ltr" font-family="PlexAr,sans-serif" font-weight="600" font-size="11" fill="rgba(255,255,255,.62)">' + esc(idx) + '</text>' : '') +
+    (wm ? '<text x="196" y="112" text-anchor="end" direction="ltr" font-family="PlexAr,sans-serif" font-weight="700" font-size="104" fill="#FFFFFF" opacity=".22">' + esc(wm) + '</text>' : '') +
+    text + '</svg>';
 }
-function poster(kind, c1, c2, title, sub, view, badge) {
-  return '<a class="poster" href="#' + view + '" data-act="go" data-view="' + view + '">' +
-    '<div class="poster-art">' + art(kind, c1, c2) + (badge ? '<span class="poster-badge">' + esc(badge) + '</span><span class="poster-note">' + esc(t('offBadgeNote')) + '</span>' : '') + '</div>' +
-    '<div class="poster-body"><div class="poster-t">' + esc(title) + '</div><div class="poster-s">' + esc(sub) + '</div></div></a>';
+
+function poster(kind, c1, c2, bigWord, title, sub, view, badge, wm, idx) {
+  return '<a class="poster" href="#' + view + '" data-act="go" data-view="' + view + '" aria-label="' + esc(title) + '">' +
+    (badge ? '<span class="poster-badge">' + esc(badge) + '</span><span class="poster-note">' + esc(t('offBadgeNote')) + '</span>' : '') +
+    '<div class="poster-art">' + art(kind, c1, c2, bigWord, sub, wm, idx) + '</div></a>';
 }
 function railHead(titleKey, subKey, moreView) {
   return '<div class="rail-head"><div><div class="rail-title">' + t(titleKey) + '</div><div class="rail-sub">' + t(subKey) + '</div></div>' +
@@ -636,30 +695,30 @@ function homeHTML() {
     '<button class="btn ghostlight" data-act="flareOpen">' + I.flame + ' ' + t('flareCta') + '</button></div>' +
     '</div></div>';
 
-  var rail1 = '<div class="rail">' + railHead('railToday', 'railTodaySub') + '<div class="rail-scroll">' +
-    poster('log', '#5A6B33', '#33401F', t('posterLog'), has ? t('posterLogDone') : t('posterLogNew'), 'checkin') +
-    poster('map', '#7C8F4A', '#48551F', t('posterMap'), t('posterMapS'), 'map') +
-    poster('patterns', '#3E4A26', '#232B14', t('posterPatterns'), t('posterPatternsS'), 'patterns') +
+  var rail1 = '<div class="rail panel p1">' + railHead('railToday', 'railTodaySub') + '<div class="rail-scroll">' +
+    poster('log', '#1D9BD1', '#0B5F7A', t('bigLog'), t('posterLog'), has ? t('posterLogDone') : t('posterLogNew'), 'checkin', null, (has && d.pain != null) ? String(d.pain) : '', '01') +
+    poster('map', '#0FA3A8', '#08424F', t('bigMap'), t('posterMap'), t('posterMapS'), 'map', null, '', '02') +
+    poster('patterns', '#38B8C9', '#0B6E86', t('bigPatterns'), t('posterPatterns'), t('posterPatternsS'), 'patterns', null, '', '03') +
     '</div></div>';
 
-  var rail2 = '<div class="rail">' + railHead('railCare', 'railCareSub', 'more') + '<div class="rail-scroll">' +
-    poster('nutrition', '#8FA65A', '#55632C', t('posterNutrition'), t('posterNutritionS'), 'nutrition', t('offBadge')) +
-    poster('support', '#C9A227', '#8C6E10', t('posterSupport'), t('posterSupportS'), 'support', t('offBadge')) +
-    poster('visit', '#C7B98D', '#93865C', t('posterVisit'), t('posterVisitS'), 'visit') +
+  var rail2 = '<div class="rail panel p2">' + railHead('railCare', 'railCareSub', 'more') + '<div class="rail-scroll">' +
+    poster('nutrition', '#7FD6C8', '#12857F', t('bigNutrition'), t('posterNutrition'), t('posterNutritionS'), 'nutrition', t('offBadge'), '', '04') +
+    poster('support', '#4FA8E0', '#1B5E8C', t('bigSupport'), t('posterSupport'), t('posterSupportS'), 'support', t('offBadge'), '', '05') +
+    poster('visit', '#2BB3B0', '#0C5566', t('bigVisit'), t('posterVisit'), t('posterVisitS'), 'visit', null, '', '06') +
     '</div></div>';
 
   var ad = '<div class="adcard"><div class="ad-top"><span class="ad-badge">' + t('adLabel') + '</span><span class="ad-kicker">' + t('adTitle') + '</span></div>' +
     '<div class="ad-text">' + t('adText') + '</div>' +
     '<a class="ad-cta" href="' + waLink(t('adMsg')) + '" target="_blank" rel="noopener">' + I.wa + ' ' + t('adCta') + '</a></div>';
 
-  var tools = '<div class="rail">' + railHead('railTools', 'railToolsSub') +
+  var tools = '<div class="rail panel p3">' + railHead('railTools', 'railToolsSub') +
     '<div class="list-card">' +
-    listRow('visit', I.stetho, 'bg-olive', 'shape-squircle', 'toolVisit', 'toolVisitS') +
-    listRow('helped', I.heart, 'bg-cream', 'shape-pill', 'toolHelped', 'toolHelpedS') +
-    listRow('factors', I.wave, 'bg-deep', 'shape-squircle', 'toolFactors', 'toolFactorsS') +
-    listRow('meds', I.pill, 'bg-sand', 'shape-pill', 'toolMeds', 'toolMedsS') +
-    listRow('notes', I.note, 'bg-sage', 'shape-squircle', 'toolNotes', 'toolNotesS') +
-    listRow('settings', I.gear, 'bg-gold', 'shape-squircle', 'toolSettings', 'toolSettingsS') +
+    listRow('visit', I.stetho, 'bg-teal', 'shape-squircle', 'toolVisit', 'toolVisitS') +
+    listRow('helped', I.heart, 'bg-mint', 'shape-pill', 'toolHelped', 'toolHelpedS') +
+    listRow('factors', I.wave, 'bg-sky', 'shape-squircle', 'toolFactors', 'toolFactorsS') +
+    listRow('meds', I.pill, 'bg-aqua', 'shape-pill', 'toolMeds', 'toolMedsS') +
+    listRow('notes', I.note, 'bg-deep', 'shape-squircle', 'toolNotes', 'toolNotesS') +
+    listRow('settings', I.gear, 'bg-slate', 'shape-squircle', 'toolSettings', 'toolSettingsS') +
     '</div></div>';
 
   var install = (!isStandalone() && !db.settings.installDismissed) ?
@@ -713,7 +772,7 @@ function mapHTML() {
     '<div class="map-wrap">' + bodySVG(mapSide) + '</div>' +
     '<div class="legend"><span><i style="background:#4FA79B"></i>' + t('legendMild') + '</span>' +
     '<span><i style="background:#D9922F"></i>' + t('legendMid') + '</span>' +
-    '<span><i style="background:#C4533F"></i>' + t('legendHigh') + '</span></div>' +
+    '<span><i style="background:#D9614F"></i>' + t('legendHigh') + '</span></div>' +
     '<div class="map-summary">' + I.body + '<span>' + (count ? fill(t('mapCount'), { n: count }) : t('mapEmpty')) + '</span></div>' +
     '<p class="disclaimer">' + t('aboutText') + '</p></div>';
 }
@@ -734,7 +793,7 @@ function regionEditor(id) {
     '<div class="scale" id="sevScale" role="group" aria-label="' + esc(t('sheetSeverity')) + '">';
   for (var i = 0; i <= 10; i++) {
     html += '<button type="button" data-act="regionSev" data-region="' + id + '" data-val="' + i + '"' +
-      (m.l === i ? ' class="on" style="--sc:' + sevColor(i) + '"' : '') + '>' + i + '</button>';
+      (m.l === i ? ' class="on"' : '') + '>' + i + '</button>';
   }
   html += '</div></div><div class="field"><div class="field-head"><span class="field-label">' + t('sheetType') + '</span>' +
     '<span class="field-hint">' + t('sheetTypeHint') + '</span></div><div class="chips three" id="typeChips">';
@@ -896,7 +955,7 @@ function settingsHTML() {
 function onboardingHTML() {
   var art = '<svg viewBox="0 0 300 190" fill="none" aria-hidden="true">' +
     '<defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#175651"/><stop offset="1" stop-color="#1C4A5C"/></linearGradient>' +
-    '<radialGradient id="g2" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#B7A8D9" stop-opacity=".85"/><stop offset="1" stop-color="#B7A8D9" stop-opacity="0"/></radialGradient></defs>' +
+    '<radialGradient id="g2" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#9FE3D6" stop-opacity=".9"/><stop offset="1" stop-color="#9FE3D6" stop-opacity="0"/></radialGradient></defs>' +
     '<circle cx="150" cy="95" r="74" fill="url(#g1)"/>' +
     '<circle cx="196" cy="52" r="58" fill="url(#g2)"/>' +
     '<circle cx="150" cy="95" r="54" stroke="#7FD3C8" stroke-opacity=".55" stroke-width="1.2"/>' +
@@ -1123,18 +1182,18 @@ function moreHTML() {
   return '<div class="screen">' + header() +
     '<div><h1 class="onb-title" style="font-size:1.5rem">' + t('more') + '</h1><p class="hint" style="margin-top:4px">' + t('moreSub') + '</p></div>' +
     '<div class="list-card">' +
-    listRow('visit', I.stetho, 'bg-olive', 'shape-squircle', 'toolVisit', 'toolVisitS') +
-    listRow('helped', I.heart, 'bg-cream', 'shape-pill', 'toolHelped', 'toolHelpedS') +
-    listRow('factors', I.wave, 'bg-deep', 'shape-squircle', 'toolFactors', 'toolFactorsS') +
-    listRow('meds', I.pill, 'bg-sand', 'shape-pill', 'toolMeds', 'toolMedsS') +
-    listRow('notes', I.note, 'bg-sage', 'shape-squircle', 'toolNotes', 'toolNotesS') +
+    listRow('visit', I.stetho, 'bg-teal', 'shape-squircle', 'toolVisit', 'toolVisitS') +
+    listRow('helped', I.heart, 'bg-mint', 'shape-pill', 'toolHelped', 'toolHelpedS') +
+    listRow('factors', I.wave, 'bg-sky', 'shape-squircle', 'toolFactors', 'toolFactorsS') +
+    listRow('meds', I.pill, 'bg-aqua', 'shape-pill', 'toolMeds', 'toolMedsS') +
+    listRow('notes', I.note, 'bg-deep', 'shape-squircle', 'toolNotes', 'toolNotesS') +
     '</div>' +
     '<div class="list-card">' +
-    listRow('nutrition', I.leaf, 'bg-sage', 'shape-squircle', 'posterNutrition', 'posterNutritionS') +
-    listRow('support', I.heart, 'bg-olive', 'shape-pill', 'posterSupport', 'posterSupportS') +
+    listRow('nutrition', I.leaf, 'bg-mint', 'shape-squircle', 'posterNutrition', 'posterNutritionS') +
+    listRow('support', I.heart, 'bg-aqua', 'shape-pill', 'posterSupport', 'posterSupportS') +
     '</div>' +
     '<div class="list-card">' +
-    listRow('settings', I.gear, 'bg-gold', 'shape-squircle', 'toolSettings', 'toolSettingsS') +
+    listRow('settings', I.gear, 'bg-slate', 'shape-squircle', 'toolSettings', 'toolSettingsS') +
     '</div>' +
     '<p class="disclaimer">' + t('aboutText') + '</p></div>';
 }
@@ -1146,7 +1205,7 @@ function offerHTML(kind) {
   var nots = nut ? [t('nutritionN1'), t('nutritionN2'), t('nutritionN3')] : [t('supportN1'), t('supportN2'), t('supportN3')];
   var msg = nut ? t('waMsgNutrition') : t('waMsgSupport');
   return '<div class="screen">' + pageTop(title, t('railCare')) +
-    '<div class="offer-hero ' + (nut ? 'bg-sage' : 'bg-gold-hero') + '">' +
+    '<div class="offer-hero ' + (nut ? 'bg-mint' : 'bg-sky') + '">' +
     '<span class="offer-badge">' + t('offBadge') + '</span>' +
     '<div class="offer-t">' + t(title) + '</div>' +
     '<p class="offer-lead">' + lead + '</p></div>' +
