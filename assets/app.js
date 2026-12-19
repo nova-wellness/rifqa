@@ -660,10 +660,13 @@ function art(kind, c1, c2, bigWord, tag, wm, idx) {
     text + '</svg>';
 }
 
-function poster(kind, c1, c2, bigWord, title, sub, view, badge, wm, idx) {
-  return '<a class="poster" href="#' + view + '" data-act="go" data-view="' + view + '" aria-label="' + esc(title) + '">' +
-    (badge ? '<span class="poster-badge">' + esc(badge) + '</span><span class="poster-note">' + esc(t('offBadgeNote')) + '</span>' : '') +
-    '<div class="poster-art">' + art(kind, c1, c2, bigWord, sub, wm, idx) + '</div></a>';
+function poster(img, title, sub, view, badge, idx, variant) {
+  return '<a class="poster ' + (variant || 'v-full') + '" href="#' + view + '" data-act="go" data-view="' + view + '" aria-label="' + esc(title) + '">' +
+    '<span class="poster-media"><img src="img/' + img + '.jpg" alt="" loading="lazy" decoding="async"></span>' +
+    '<span class="poster-veil"></span>' +
+    (badge ? '<span class="poster-tag">' + esc(badge) + '</span>' : '') +
+    (idx ? '<span class="poster-num">' + idx + '</span>' : '') +
+    '<span class="poster-type"><span class="poster-t">' + esc(title) + '</span><span class="poster-s">' + esc(sub) + '</span></span></a>';
 }
 function railHead(titleKey, subKey, moreView) {
   return '<div class="rail-head"><div><div class="rail-title">' + t(titleKey) + '</div><div class="rail-sub">' + t(subKey) + '</div></div>' +
@@ -685,7 +688,8 @@ function homeHTML() {
     if (d.fog != null) rows.push(t('chipFog') + ' <b>' + d.fog + '</b>');
     chips = rows.map(function (r) { return '<span class="hero-chip">' + r + '</span>'; }).join('');
   }
-  var hero = '<div class="hero">' + heroStars() +
+  var hero = '<div class="hero">' + '<div class="hero-media"><img src="img/hero.jpg" alt="" fetchpriority="high"></div>'
+    + '<span class="hero-veil"></span>' +
     '<div class="hero-inner">' +
     '<div class="hero-eyebrow">' + greeting() + ' · ' + fmtDate(k) + '</div>' +
     '<h1 class="hero-title">' + (has ? t('loggedTitle') : t('notLoggedTitle')) + '</h1>' +
@@ -695,13 +699,21 @@ function homeHTML() {
     '<button class="btn ghostlight" data-act="flareOpen">' + I.flame + ' ' + t('flareCta') + '</button></div>' +
     '</div></div>';
 
-  var rail1 = '<div class="rail panel p1">' + railHead('railToday', 'railTodaySub') + '<div class="rail-scroll">' +
+  var rail1 = '<div class="rail">' + railHead('railToday', 'railTodaySub') + '<div class="rail-scroll">' +
+    poster('poster-checkin', t('posterLog'), has ? t('posterLogDone') : t('posterLogNew'), 'checkin', null, '01', 'v-full') +
+    poster('poster-body', t('posterMap'), t('posterMapS'), 'map', null, '02', 'v-split') +
+    poster('poster-patterns', t('posterPatterns'), t('posterPatternsS'), 'patterns', null, '03', 'v-band') +
+    '</div></div>';
     poster('log', '#1D9BD1', '#0B5F7A', t('bigLog'), t('posterLog'), has ? t('posterLogDone') : t('posterLogNew'), 'checkin', null, (has && d.pain != null) ? String(d.pain) : '', '01') +
     poster('map', '#0FA3A8', '#08424F', t('bigMap'), t('posterMap'), t('posterMapS'), 'map', null, '', '02') +
     poster('patterns', '#38B8C9', '#0B6E86', t('bigPatterns'), t('posterPatterns'), t('posterPatternsS'), 'patterns', null, '', '03') +
     '</div></div>';
 
-  var rail2 = '<div class="rail panel p2">' + railHead('railCare', 'railCareSub', 'more') + '<div class="rail-scroll">' +
+  var rail2 = '<div class="rail">' + railHead('railCare', 'railCareSub', 'more') + '<div class="rail-scroll">' +
+    poster('poster-nutrition', t('posterNutrition'), t('posterNutritionS'), 'nutrition', t('offBadge'), '04', 'v-inset') +
+    poster('poster-support', t('posterSupport'), t('posterSupportS'), 'support', t('offBadge'), '05', 'v-full') +
+    poster('poster-visit', t('posterVisit'), t('posterVisitS'), 'visit', null, '06', 'v-top') +
+    '</div></div>';
     poster('nutrition', '#7FD6C8', '#12857F', t('bigNutrition'), t('posterNutrition'), t('posterNutritionS'), 'nutrition', t('offBadge'), '', '04') +
     poster('support', '#4FA8E0', '#1B5E8C', t('bigSupport'), t('posterSupport'), t('posterSupportS'), 'support', t('offBadge'), '', '05') +
     poster('visit', '#2BB3B0', '#0C5566', t('bigVisit'), t('posterVisit'), t('posterVisitS'), 'visit', null, '', '06') +
@@ -711,7 +723,8 @@ function homeHTML() {
     '<div class="ad-text">' + t('adText') + '</div>' +
     '<a class="ad-cta" href="' + waLink(t('adMsg')) + '" target="_blank" rel="noopener">' + I.wa + ' ' + t('adCta') + '</a></div>';
 
-  var tools = '<div class="rail panel p3">' + railHead('railTools', 'railToolsSub') +
+  var tools = '<div class="rail">' + railHead('railTools', 'railToolsSub') +
+    '<div class="list-card">' +
     '<div class="list-card">' +
     listRow('visit', I.stetho, 'bg-teal', 'shape-squircle', 'toolVisit', 'toolVisitS') +
     listRow('helped', I.heart, 'bg-mint', 'shape-pill', 'toolHelped', 'toolHelpedS') +
@@ -1205,10 +1218,12 @@ function offerHTML(kind) {
   var nots = nut ? [t('nutritionN1'), t('nutritionN2'), t('nutritionN3')] : [t('supportN1'), t('supportN2'), t('supportN3')];
   var msg = nut ? t('waMsgNutrition') : t('waMsgSupport');
   return '<div class="screen">' + pageTop(title, t('railCare')) +
-    '<div class="offer-hero ' + (nut ? 'bg-mint' : 'bg-sky') + '">' +
-    '<span class="offer-badge">' + t('offBadge') + '</span>' +
+    '<div class="offer-hero">' +
+    '<div class="offer-media"><img src="img/' + (nut ? 'poster-nutrition' : 'poster-support') + '.jpg" alt=""></div>' +
+    '<span class="offer-veil"></span>' +
+    '<div class="offer-inner"><span class="offer-badge">' + t('offBadge') + '</span>' +
     '<div class="offer-t">' + t(title) + '</div>' +
-    '<p class="offer-lead">' + lead + '</p></div>' +
+    '<p class="offer-lead">' + lead + '</p></div></div>' +
     '<a class="btn wa block" href="' + waLink(msg) + '" target="_blank" rel="noopener">' + I.wa + ' ' + t('subscribe') + '</a>' +
     '<div class="card"><div class="card-title">' + I.check + t('offerIncludes') + '</div><ul class="bullets">' +
     bullets.map(function (b) { return '<li>' + b + '</li>'; }).join('') + '</ul></div>' +
