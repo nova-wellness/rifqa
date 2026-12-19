@@ -1,5 +1,5 @@
 /* offline shell */
-var CACHE = 'rifqa-v3';
+var CACHE = 'rifqa-v4';
 var ASSETS = [
   './', './index.html', './manifest.webmanifest',
   './assets/app.css', './assets/app.js',
