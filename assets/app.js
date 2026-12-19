@@ -29,6 +29,16 @@ var I = {
   down: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="m7.5 11 4.5 4.5 4.5-4.5"/><path d="M5 20h14"/></svg>',
   trash: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 7h15"/><path d="M9.5 7V5.5A1.5 1.5 0 0 1 11 4h2a1.5 1.5 0 0 1 1.5 1.5V7"/><path d="M6.5 7l1 12a2 2 0 0 0 2 1.9h5a2 2 0 0 0 2-1.9l1-12"/></svg>',
   plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+  grid: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>',
+  leaf: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-8 5-13 14-13 0 9-5 13-14 13z"/><path d="M5 19c3-5 6-8 11-10"/></svg>',
+  heart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-9.2A4 4 0 0 1 12 8a4 4 0 0 1 7 2.8C19 15.6 12 20 12 20z"/></svg>',
+  note: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h9l4 4V20a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 20V5a1.5 1.5 0 0 1 1-1.5z"/><path d="M9 9h6M9 13h6M9 17h4"/></svg>',
+  pill: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="18" height="6" rx="3" transform="rotate(-40 12 12)"/><path d="M9 9l6 6"/></svg>',
+  cal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5.5" width="16" height="15" rx="3"/><path d="M8 3.5v4M16 3.5v4M4 10.5h16"/></svg>',
+  stetho: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v5a4 4 0 0 0 8 0V3"/><path d="M10 12v3a5 5 0 0 0 5 5 3 3 0 0 0 3-3v-2"/><circle cx="18" cy="12.5" r="1.6"/></svg>',
+  wave: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 12c2-4 4-4 6 0s4 4 6 0 4-4 6 0"/></svg>',
+  search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg>',
+  wa: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 1.8a8.2 8.2 0 0 1 0 16.4 8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 0 1 12 3.8zm-3.1 4c-.2 0-.5 0-.7.3-.3.3-.9.9-.9 2s.9 2.3 1 2.5c.1.2 1.7 2.7 4.2 3.7 2 .8 2.4.6 2.9.6.4 0 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1 0-.1-.2-.2-.4-.3l-1.4-.7c-.2-.1-.4-.1-.5.1l-.6.7c-.1.2-.3.2-.5.1-.2-.1-.9-.3-1.7-1a6 6 0 0 1-1.2-1.5c-.1-.2 0-.3.1-.4l.4-.5c.1-.2.1-.3 0-.5l-.6-1.4c-.2-.4-.3-.4-.5-.4h-.3z"/></svg>',
   install: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M11 18.5h2"/></svg>'
 };
 
@@ -224,15 +234,150 @@ en: {
 }
 };
 
+
+/* ---------- v2 copy ---------- */
+var EXTRA = {
+ar: {
+  nav_more: 'المزيد',
+  railToday: 'متابعتك النهارده', railTodaySub: 'سريع، من غير إلزام',
+  railCare: 'توعية ودعم', railCareSub: 'برامج مع دكتورة نون',
+  railTools: 'أدواتك', railToolsSub: 'كل حاجة محفوظة على جهازك',
+  more: 'المزيد', moreSub: 'كل حاجة في مكان واحد',
+  posterLog: 'تسجيل النهارده', posterLogDone: 'اتسجّل', posterLogNew: 'لسه',
+  posterMap: 'خريطة الجسم', posterMapS: 'حددي مكان الألم',
+  posterPatterns: 'الأنماط', posterPatternsS: 'آخر 7 و30 يوم',
+  posterFlare: 'وضع النوبة', posterFlareS: 'تنفّس وراحة',
+  posterNutrition: 'التوعية الغذائية', posterNutritionS: 'جلسات توعية جماعية',
+  posterSupport: 'الدعم النفسي', posterSupportS: 'توعية ومهارات تعامل',
+  posterVisit: 'زيارة الطبيب', posterVisitS: 'ملخص من سجلاتك',
+  adLabel: 'إعلان', adTitle: 'مساحة إعلانية', adText: 'مكان متاح لعيادة أو معمل أو مختص.',
+  adCta: 'للاستفسار عن الإعلان', adWa: 'واتساب',
+  toolVisit: 'زيارة الطبيب', toolVisitS: 'ملخص تقرأيه أو توريه للطبيب',
+  toolHelped: 'اللي ساعدني', toolHelpedS: 'سجّلي اللي خفف عنك',
+  toolFactors: 'العوامل', toolFactorsS: 'توتر، نشاط، طقس، أكل — ملاحظات بس',
+  toolMeds: 'الأدوية والمواعيد', toolMedsS: 'تنظيم من غير نصايح دواء',
+  toolNotes: 'ملاحظاتي', toolNotesS: 'دوّري في ملاحظات أيامك',
+  toolSettings: 'الإعدادات', toolSettingsS: 'المظهر والبيانات واللغة',
+  offerIncludes: 'اللي بيشمله', offerNot: 'اللي مش بيشمله', subscribe: 'اشترك بخصم 50%',
+  offerFine: 'السعر ومدة البرنامج بيتحددوا في المحادثة على واتساب. مفيش أي دفع جوه التطبيق.',
+  offBadge: 'خصم 50%',
+  nutritionLead: 'برنامج توعية غذائية جماعي: تفهمي أساسيات الأكل المتوازن من غير حمية ولا ممنوعات، وتختاري اللي يناسب يومك.',
+  nutritionB1: 'جلسات توعية جماعية أسبوعية عن الأكل المتوازن والطاقة.',
+  nutritionB2: 'أفكار وجبات سهلة في أيام التعب، وتجهيز أكل مسبق بخطوات قليلة.',
+  nutritionB3: 'قراءة الملصقات، والشهية، والفرق بين التوعية والحمية العلاجية.',
+  nutritionB4: 'مساحة أسئلة جماعية، وملاحظات شخصية على أكل وسجلاتك.',
+  nutritionN1: 'مش خطة غذائية شخصية ولا حساب سعرات فردي.',
+  nutritionN2: 'مفيش مكمّلات ولا جرعات ولا أدوية، ومفيش وعود شفاء.',
+  nutritionN3: 'مش بديل عن استشارة طبيب أو أخصائي تغذية معتمد لحالتك.',
+  supportLead: 'برنامج توعية ودعم نفسي: فهم التوتر والقلق المصاحب للألم المزمن، ومهارات تهدئة، ومتى تدوري على مختص.',
+  supportB1: 'جلسات توعية جماعية عن القلق والتوتر والإحباط مع الألم المزمن.',
+  supportB2: 'تمارين تنفّس وتنظيم مشاعر وإعداد لمقابلة مختص.',
+  supportB3: 'علامات تستاهلي معاها مساعدة متخصصة، وإزاي تدوري عليها.',
+  supportB4: 'مساحة جماعية للأسئلة، بخصوصية.',
+  supportN1: 'مش علاج نفسي، ومش تشخيص، ومش جلسة فردية مع معالج.',
+  supportN2: 'مفيش وعود بتحسّن مضمون، ولا استبدال لأي علاج دوائي.',
+  supportN3: 'لو في أزمة أو أفكار تأذي نفسك، دي حالة تستاهل مساعدة فورية.',
+  visitTitle: 'زيارة الطبيب', visitLead: 'ملخص من سجلاتك إنتي، تقرأيه في العيادة أو توريه للطبيب. مش تقرير طبي ولا تشخيص.',
+  visitPeriod: 'آخر 4 أسابيع', visitPain: 'متوسط الألم', visitSleep: 'متوسط النوم', visitFatigue: 'متوسط التعب',
+  visitDays: 'أيام مسجّلة', visitAreas: 'أكتر أماكن متكررة', visitFlares: 'نوبات مسجّلة',
+  visitQuestions: 'أسئلتك للطبيب', visitAddQ: 'أضيفي سؤال', visitQPh: 'مثال: هل الألم اللي في ضهري محتاج فحص؟',
+  visitCopy: 'نسخ الملخص', visitCopied: 'اتنسخ',
+  visitFine: 'كل الأرقام دي من اللي سجّلتيها بنفسك. الطبيب هو اللي يفسّرها.',
+  factorsTitle: 'العوامل', factorsLead: 'سجّلي اللي حواليك في اليوم. دي ملاحظات، مش أسباب: التطبيق مش بيقول إن حاجة سبب لحاجة.',
+  stress: 'التوتر', activity: 'النشاط', weather: 'الطقس', food: 'أكل لاحظتي منه حاجة؟', other: 'حاجة تانية',
+  weatherO: ['عادي', 'حار', 'بارد', 'متغير', 'رطب'], factorsSaved: 'اتحفظ',
+  helpedTitle: 'اللي ساعدني', helpedLead: 'سجّلي اللي جربتيه وخفف عنك، ترجعي له وقت النوبة.',
+  helpedAdd: 'أضيفي', helpedPh: 'مثال: كمادة دافية، أو مشي 5 دقايق',
+  helpedEmpty: 'لسه مفيش حاجة مسجّلة النهارده.', helpedPast: 'أيام فاتت',
+  medsTitle: 'الأدوية والمواعيد', medsLead: 'تنظيم بس: التطبيق بيسجّل اللي الطبيب كتبه، ومش بيقولك تاخدي إيه ولا تعدّلي جرعة.',
+  medName: 'اسم الدواء', medDose: 'الجرعة زي ما الطبيب كتبها', medTimes: 'المواعيد (مثال: 9 ص، 9 م)',
+  add: 'إضافة', del: 'حذف', visitsTitle: 'المواعيد', visitName: 'اسم الطبيب أو العيادة', visitDate: 'التاريخ', visitTime: 'الوقت',
+  addToCal: 'أضيفي للتقويم', noMeds: 'مفيش أدوية مسجّلة.', noVisits: 'مفيش مواعيد مسجّلة.',
+  notesTitle: 'ملاحظاتي', searchPh: 'دوّري في ملاحظاتك', noNotes: 'لسه مفيش ملاحظات. الملاحظة بتتكتب في شاشة التسجيل.',
+  noResults: 'مفيش نتايج.', theme: 'المظهر', themeDay: 'نهاري', themeNight: 'ليلي نجمي',
+  moreFlare: 'وضع النوبة', moreSub2: 'أدوات ومتابعة',
+  adMsg: 'مرحبا دكتورة نون، عايزة أستفسر عن المساحة الإعلانية جوه تطبيق رِفقة.',
+  waMsgNutrition: 'مرحبا دكتورة نون، عايزة أشترك في برنامج التوعية الغذائية بخصم 50%.',
+  waMsgSupport: 'مرحبا دكتورة نون، عايزة أشترك في برنامج الدعم النفسي بخصم 50%.'
+},
+en: {
+  nav_more: 'More',
+  railToday: 'Today', railTodaySub: 'quick, nothing required',
+  railCare: 'Guidance and support', railCareSub: 'programmes with Dr. Omnia',
+  railTools: 'Your tools', railToolsSub: 'everything stays on this device',
+  more: 'More', moreSub: 'everything in one place',
+  posterLog: 'Today', posterLogDone: 'logged', posterLogNew: 'not yet',
+  posterMap: 'Body map', posterMapS: 'mark where it hurts',
+  posterPatterns: 'Patterns', posterPatternsS: 'last 7 and 30 days',
+  posterFlare: 'Flare mode', posterFlareS: 'breathe and rest',
+  posterNutrition: 'Nutrition awareness', posterNutritionS: 'group awareness sessions',
+  posterSupport: 'Psychological support', posterSupportS: 'awareness and coping skills',
+  posterVisit: 'Doctor visit', posterVisitS: 'a summary from your records',
+  adLabel: 'Ad', adTitle: 'Advertising space', adText: 'Available for a clinic, lab or practitioner.',
+  adCta: 'Ask about this space', adWa: 'WhatsApp',
+  toolVisit: 'Doctor visit', toolVisitS: 'a summary to read out or hand over',
+  toolHelped: 'What helped', toolHelpedS: 'record what eased it',
+  toolFactors: 'Factors', toolFactorsS: 'stress, activity, weather, food: notes only',
+  toolMeds: 'Medication and appointments', toolMedsS: 'an organiser, no advice',
+  toolNotes: 'My notes', toolNotesS: 'search your daily notes',
+  toolSettings: 'Settings', toolSettingsS: 'theme, data and language',
+  offerIncludes: 'What it covers', offerNot: 'What it does not cover', subscribe: 'Subscribe with 50% off',
+  offerFine: 'The price and the programme length are agreed in the WhatsApp conversation. No payment inside the app.',
+  offBadge: '50% off',
+  nutritionLead: 'A group nutrition awareness programme: the basics of balanced eating, with no diet and no forbidden list.',
+  nutritionB1: 'Weekly group sessions on balanced eating and energy.',
+  nutritionB2: 'Easy meal ideas for low-energy days and simple batch prep.',
+  nutritionB3: 'Reading labels, appetite, and the difference between awareness and a therapeutic diet.',
+  nutritionB4: 'A group space for questions, plus your own notes on food and symptoms.',
+  nutritionN1: 'Not a personal meal plan or individual calorie counting.',
+  nutritionN2: 'No supplements, doses or medication, and no cure claims.',
+  nutritionN3: 'Not a replacement for a doctor or an accredited dietitian.',
+  supportLead: 'A psychological awareness and support programme: understanding stress and anxiety alongside chronic pain, calming skills, and when to seek a specialist.',
+  supportB1: 'Group awareness sessions on anxiety, stress and frustration with chronic pain.',
+  supportB2: 'Breathing, emotional regulation and preparation for seeing a specialist.',
+  supportB3: 'Signs that deserve professional help, and how to find it.',
+  supportB4: 'A private group space for questions.',
+  supportN1: 'Not psychotherapy, not a diagnosis, not an individual session with a therapist.',
+  supportN2: 'No promise of improvement and no replacement for any treatment.',
+  supportN3: 'If you are in crisis or having thoughts of harming yourself, that needs immediate help.',
+  visitTitle: 'Doctor visit', visitLead: 'A summary from your own records, to read out or hand over. Not a medical report and not a diagnosis.',
+  visitPeriod: 'last 4 weeks', visitPain: 'Average pain', visitSleep: 'Average sleep', visitFatigue: 'Average fatigue',
+  visitDays: 'Days logged', visitAreas: 'Most repeated areas', visitFlares: 'Flares logged',
+  visitQuestions: 'Your questions', visitAddQ: 'Add a question', visitQPh: 'e.g. does the pain in my back need imaging?',
+  visitCopy: 'Copy the summary', visitCopied: 'Copied',
+  visitFine: 'Every number here is what you recorded yourself. Only a doctor can interpret it.',
+  factorsTitle: 'Factors', factorsLead: 'Record what surrounded the day. These are notes, not causes: the app never says one thing caused another.',
+  stress: 'Stress', activity: 'Activity', weather: 'Weather', food: 'Anything you noticed with food?', other: 'Anything else',
+  weatherO: ['Normal', 'Hot', 'Cold', 'Changeable', 'Humid'], factorsSaved: 'Saved',
+  helpedTitle: 'What helped', helpedLead: 'Record what you tried that eased it, so you can find it again during a flare.',
+  helpedAdd: 'Add', helpedPh: 'e.g. a warm compress, or a 5 minute walk',
+  helpedEmpty: 'Nothing recorded today yet.', helpedPast: 'Earlier days',
+  medsTitle: 'Medication and appointments', medsLead: 'An organiser only: it records what your doctor prescribed. It never suggests what to take or how much.',
+  medName: 'Medication name', medDose: 'Dose as your doctor wrote it', medTimes: 'Times (e.g. 9 am, 9 pm)',
+  add: 'Add', del: 'Delete', visitsTitle: 'Appointments', visitName: 'Doctor or clinic', visitDate: 'Date', visitTime: 'Time',
+  addToCal: 'Add to calendar', noMeds: 'No medication recorded.', noVisits: 'No appointments recorded.',
+  notesTitle: 'My notes', searchPh: 'Search your notes', noNotes: 'No notes yet. Notes are written on the check-in screen.',
+  noResults: 'No matches.', theme: 'Appearance', themeDay: 'Day', themeNight: 'Night sky',
+  moreFlare: 'Flare mode', moreSub2: 'tools and tracking',
+  adMsg: 'Hello Dr. Omnia, I would like to ask about the advertising space in the Rifqa app.',
+  waMsgNutrition: 'Hello Dr. Omnia, I would like to join the nutrition awareness programme with the 50% discount.',
+  waMsgSupport: 'Hello Dr. Omnia, I would like to join the psychological support programme with the 50% discount.'
+}
+};
+Object.keys(EXTRA).forEach(function (l) { Object.keys(EXTRA[l]).forEach(function (k) { STR[l][k] = EXTRA[l][k]; }); });
+
 /* ---------- state ---------- */
-var DEF = { v: 1, onboarded: false, days: {}, body: {}, flares: [], settings: {
-  lang: 'ar', scale: 1, contrast: false, motion: true, contact: { name: '', phone: '' }, installDismissed: false
+var DEF = { v: 1, onboarded: false, days: {}, body: {}, flares: [], factors: {}, helped: {},
+  questions: [], meds: [], visits: [], settings: {
+  lang: 'ar', scale: 1, contrast: false, theme: 'light', motion: true,
+  contact: { name: '', phone: '' }, installDismissed: false
 } };
 var db = load();
 var view = 'home';
 var range = 7;
 var mapSide = 'front';
 var flareOpen = false;
+var VIEWS = ['home','checkin','map','patterns','settings','more','nutrition','support','visit','factors','helped','meds','notes'];
 
 function load() {
   try {
@@ -417,7 +562,7 @@ function header() {
     '<div class="topbar-actions"><button class="icon-btn" data-act="go" data-view="settings" aria-label="' + esc(t('settingsTitle')) + '">' + I.gear + '</button></div></div>';
 }
 function navHTML() {
-  var items = [['home', 'nav_today', I.home], ['checkin', 'nav_log', I.log], ['map', 'nav_body', I.body], ['patterns', 'nav_patterns', I.chart]];
+  var items = [['home', 'nav_today', I.home], ['checkin', 'nav_log', I.log], ['map', 'nav_body', I.body], ['patterns', 'nav_patterns', I.chart], ['more', 'nav_more', I.grid]];
   return '<nav class="nav"><div class="nav-inner">' + items.map(function (it) {
     return '<a href="#' + it[0] + '" class="' + (view === it[0] ? 'on' : '') + '" data-act="go" data-view="' + it[0] + '"' +
       (view === it[0] ? ' aria-current="page"' : '') + '>' + it[2] + '<span>' + t(it[1]) + '</span></a>';
@@ -435,7 +580,39 @@ function isStandalone() {
   return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
 }
 
-/* ---------- home ---------- */
+/* ---------- home (v2 shell) ---------- */
+var WA = '201060713242';
+function waLink(text) { return 'https://wa.me/' + WA + '?text=' + encodeURIComponent(text); }
+function art(kind, c1, c2) {
+  var id = 'g' + Math.random().toString(36).slice(2, 8);
+  var m = {
+    log: '<g stroke="rgba(255,255,255,.8)" stroke-width="4.5" stroke-linecap="round"><path d="M34 62h62"/><path d="M34 82h44"/><path d="M34 102h54"/></g><circle cx="106" cy="40" r="13" fill="rgba(255,255,255,.22)"/>',
+    map: '<circle cx="70" cy="40" r="13" fill="rgba(255,255,255,.85)"/><path d="M70 55c-13 0-20 8-20 22v26c0 8 4 12 9 12h22c5 0 9-4 9-12V77c0-14-7-22-20-22z" fill="rgba(255,255,255,.75)"/><circle cx="52" cy="96" r="9" fill="rgba(196,85,63,.9)"/>',
+    patterns: '<g fill="rgba(255,255,255,.8)"><rect x="30" y="92" width="16" height="38" rx="6"/><rect x="56" y="66" width="16" height="64" rx="6"/><rect x="82" y="80" width="16" height="50" rx="6"/><rect x="108" y="52" width="16" height="78" rx="6"/></g>',
+    flare: '<path d="M70 34c14 12 22 22 22 34a22 22 0 0 1-44 0c0-12 8-22 22-34z" fill="rgba(255,255,255,.85)"/><circle cx="70" cy="80" r="9" fill="rgba(196,85,63,.95)"/>',
+    nutrition: '<path d="M46 106c0-30 18-48 48-48 0 32-18 48-48 48z" fill="rgba(255,255,255,.85)"/><path d="M46 106c12-18 24-28 40-36" stroke="rgba(47,58,28,.45)" stroke-width="4" fill="none" stroke-linecap="round"/>',
+    support: '<path d="M70 112s-30-17-30-38a17 17 0 0 1 30-10 17 17 0 0 1 30 10c0 21-30 38-30 38z" fill="rgba(255,255,255,.85)"/>',
+    visit: '<rect x="42" y="36" width="56" height="80" rx="10" fill="rgba(255,255,255,.85)"/><g stroke="rgba(47,58,28,.5)" stroke-width="4" stroke-linecap="round"><path d="M54 58h32"/><path d="M54 74h24"/><path d="M54 90h28"/></g>'
+  }[kind] || '';
+  return '<svg viewBox="0 0 140 158" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="' + id + '" x1="0" y1="0" x2="1" y2="1">' +
+    '<stop offset="0" stop-color="' + c1 + '"/><stop offset="1" stop-color="' + c2 + '"/></linearGradient></defs>' +
+    '<rect width="140" height="158" fill="url(#' + id + ')"/>' +
+    '<circle cx="118" cy="20" r="42" fill="rgba(255,255,255,.10)"/>' + m + '</svg>';
+}
+function poster(kind, c1, c2, title, sub, view, badge) {
+  return '<a class="poster" href="#' + view + '" data-act="go" data-view="' + view + '">' +
+    '<div class="poster-art">' + art(kind, c1, c2) + (badge ? '<span class="poster-badge">' + esc(badge) + '</span>' : '') + '</div>' +
+    '<div class="poster-body"><div class="poster-t">' + esc(title) + '</div><div class="poster-s">' + esc(sub) + '</div></div></a>';
+}
+function railHead(titleKey, subKey, moreView) {
+  return '<div class="rail-head"><div><div class="rail-title">' + t(titleKey) + '</div><div class="rail-sub">' + t(subKey) + '</div></div>' +
+    (moreView ? '<a class="rail-more" href="#' + moreView + '" data-act="go" data-view="' + moreView + '">' + t('more') + I.arrow + '</a>' : '') + '</div>';
+}
+function heroStars() {
+  var s = '', pts = [[18,26],[52,12],[86,34],[120,18],[158,30],[196,14],[232,36],[268,20],[304,32],[338,16],[30,78],[74,96],[150,70],[214,88],[286,74],[330,92],[46,140],[128,150],[240,146],[318,138]];
+  for (var i = 0; i < pts.length; i++) s += '<circle cx="' + pts[i][0] + '" cy="' + pts[i][1] + '" r="' + (i % 3 === 0 ? 1.5 : 1) + '" fill="rgba(240,210,126,' + (0.35 + (i % 4) * 0.15) + ')"/>';
+  return '<svg class="hero-stars" viewBox="0 0 360 170" preserveAspectRatio="none" aria-hidden="true">' + s + '</svg>';
+}
 function homeHTML() {
   var k = today(), d = db.days[k], has = !isEmptyDay(d);
   var chips = '';
@@ -444,37 +621,57 @@ function homeHTML() {
     if (d.pain != null) rows.push(t('pain') + ' <b>' + d.pain + '</b>');
     if (d.fatigue != null) rows.push(t('fatigue') + ' <b>' + d.fatigue + '</b>');
     if (d.sleep != null) rows.push(t('chipSleep') + ' <b>' + t('sleepO')[d.sleep] + '</b>');
-    if (d.mood != null) rows.push(t('chipMood') + ' <b>' + t('moodO')[d.mood] + '</b>');
     if (d.fog != null) rows.push(t('chipFog') + ' <b>' + d.fog + '</b>');
     chips = rows.map(function (r) { return '<span class="hero-chip">' + r + '</span>'; }).join('');
   }
-  var last = has ? null : lastLoggedBefore(k);
-  var hero = '<div class="hero"><div class="hero-breath">' +
-    '<svg viewBox="0 0 130 130"><circle cx="65" cy="65" r="52"/><circle cx="65" cy="65" r="38"/><circle cx="65" cy="65" r="24"/></svg></div>' +
+  var hero = '<div class="hero">' + heroStars() +
     '<div class="hero-inner">' +
     '<div class="hero-eyebrow">' + greeting() + ' · ' + fmtDate(k) + '</div>' +
     '<h1 class="hero-title">' + (has ? t('loggedTitle') : t('notLoggedTitle')) + '</h1>' +
-    '<p class="hero-text">' + (has ? t('loggedText') : (last ? fill(t('lastLogWas'), { d: fmtDate(last, true) }) : t('homeSub'))) + '</p>' +
+    '<p class="hero-text">' + (has ? t('loggedText') : t('homeSub')) + '</p>' +
     (has ? '<div class="hero-chips">' + chips + '</div>' : '') +
-    '<div class="hero-cta"><button class="btn" data-act="go" data-view="checkin">' + (has ? t('editLog') : t('logNow')) + '</button></div>' +
+    '<div class="hero-cta"><button class="btn primary" data-act="go" data-view="checkin">' + (has ? t('editLog') : t('logNow')) + '</button>' +
+    '<button class="btn ghostlight" data-act="flareOpen">' + I.flame + ' ' + t('flareCta') + '</button></div>' +
     '</div></div>';
 
-  var oneThing = d && d.oneThing ? '<div class="card"><div class="card-title">' + I.spark + t('oneThingLabel') + '</div><p>' + esc(d.oneThing) + '</p></div>' : '';
+  var rail1 = '<div class="rail">' + railHead('railToday', 'railTodaySub') + '<div class="rail-scroll">' +
+    poster('log', '#6B7A3E', '#3A4522', t('posterLog'), has ? t('posterLogDone') : t('posterLogNew'), 'checkin') +
+    poster('map', '#4E7A9E', '#2C4A66', t('posterMap'), t('posterMapS'), 'map') +
+    poster('patterns', '#7C6BA6', '#4E4275', t('posterPatterns'), t('posterPatternsS'), 'patterns') +
+    '</div></div>';
+
+  var rail2 = '<div class="rail">' + railHead('railCare', 'railCareSub', 'more') + '<div class="rail-scroll">' +
+    poster('nutrition', '#8FA65A', '#55632C', t('posterNutrition'), t('posterNutritionS'), 'nutrition', t('offBadge')) +
+    poster('support', '#A98CC0', '#5F4A78', t('posterSupport'), t('posterSupportS'), 'support', t('offBadge')) +
+    poster('visit', '#C9A227', '#8C6E10', t('posterVisit'), t('posterVisitS'), 'visit') +
+    '</div></div>';
+
+  var ad = '<div class="adcard"><div class="ad-top"><span class="ad-badge">' + t('adLabel') + '</span><span class="ad-kicker">' + t('adTitle') + '</span></div>' +
+    '<div class="ad-text">' + t('adText') + '</div>' +
+    '<a class="ad-cta" href="' + waLink(t('adMsg')) + '" target="_blank" rel="noopener">' + I.wa + ' ' + t('adCta') + '</a></div>';
+
+  var tools = '<div class="rail">' + railHead('railTools', 'railToolsSub') +
+    '<div class="list-card">' +
+    listRow('visit', I.stetho, 'bg-olive', 'shape-squircle', 'toolVisit', 'toolVisitS') +
+    listRow('helped', I.heart, 'bg-terra', 'shape-pill', 'toolHelped', 'toolHelpedS') +
+    listRow('factors', I.wave, 'bg-sky', 'shape-squircle', 'toolFactors', 'toolFactorsS') +
+    listRow('meds', I.pill, 'bg-plum', 'shape-pill', 'toolMeds', 'toolMedsS') +
+    listRow('notes', I.note, 'bg-sage', 'shape-squircle', 'toolNotes', 'toolNotesS') +
+    listRow('settings', I.gear, 'bg-gold', 'shape-squircle', 'toolSettings', 'toolSettingsS') +
+    '</div></div>';
 
   var install = (!isStandalone() && !db.settings.installDismissed) ?
     '<div class="banner"><div class="b-ico">' + I.install + '</div><div><b>' + t('installTitle') + '</b><div class="hint">' + t('installText') + '</div></div>' +
     '<button data-act="dismissInstall" aria-label="' + esc(t('dismiss')) + '">' + I.close + '</button></div>' : '';
 
-  return '<div class="screen">' + header() + hero +
-    '<button class="flare-btn" data-act="flareOpen">' +
-    '<span class="fl-ico">' + I.flame + '</span>' +
-    '<span><span class="fl-t">' + t('flareCta') + '</span><span class="fl-s" style="display:block">' + t('flareCtaSub') + '</span></span>' +
-    '<span class="fl-arrow">' + I.arrow + '</span></button>' +
-    '<div class="quick">' +
-    '<a href="#map" data-act="go" data-view="map"><span class="q-ico">' + I.body + '</span><span class="q-t">' + t('quickMap') + '</span><span class="q-s">' + t('quickMapSub') + '</span></a>' +
-    '<a href="#patterns" data-act="go" data-view="patterns"><span class="q-ico">' + I.chart + '</span><span class="q-t">' + t('quickPatterns') + '</span><span class="q-s">' + t('quickPatternsSub') + '</span></a>' +
-    '</div>' + oneThing + install +
+  return '<div class="screen">' + header() + hero + rail1 + rail2 + ad + tools + install +
     '<p class="disclaimer" style="text-align:center">' + t('privacyLine') + '</p></div>';
+}
+function listRow(view, icon, bg, shape, titleKey, subKey) {
+  return '<a class="list-row" href="#' + view + '" data-act="go" data-view="' + view + '">' +
+    '<span class="list-ico ' + bg + ' ' + shape + '">' + icon + '</span>' +
+    '<span><span class="list-t">' + t(titleKey) + '</span><span class="list-s" style="display:block">' + t(subKey) + '</span></span>' +
+    '<span class="list-r">' + I.arrow + '</span></a>';
 }
 
 /* ---------- check-in ---------- */
@@ -667,8 +864,10 @@ function settingsHTML() {
     '<button data-act="setScale" data-scale="0" class="' + (s.scale === 0 ? 'on' : '') + '">A</button>' +
     '<button data-act="setScale" data-scale="1" class="' + (s.scale === 1 ? 'on' : '') + '">A</button>' +
     '<button data-act="setScale" data-scale="2" class="' + (s.scale === 2 ? 'on' : '') + '">A</button></div></div></div>' +
-    '<div class="row"><div><div class="row-t">' + t('contrast') + '</div><div class="row-s">' + t('contrastSub') + '</div></div>' +
-    '<div class="row-r"><button class="switch' + (s.contrast ? ' on' : '') + '" data-act="toggleContrast" role="switch" aria-checked="' + !!s.contrast + '" aria-label="' + esc(t('contrast')) + '"></button></div></div>' +
+    '<div class="row"><div><div class="row-t">' + t('theme') + '</div><div class="row-s">' + t('contrastSub') + '</div></div>' +
+    '<div class="row-r"><div class="lang-seg">' +
+    '<button data-act="setTheme" data-theme="light" class="' + (s.theme !== 'night' ? 'on' : '') + '">' + t('themeDay') + '</button>' +
+    '<button data-act="setTheme" data-theme="night" class="' + (s.theme === 'night' ? 'on' : '') + '">' + t('themeNight') + '</button></div></div></div>' +
     '<div class="row"><div><div class="row-t">' + t('motion') + '</div><div class="row-s">' + t('motionSub') + '</div></div>' +
     '<div class="row-r"><button class="switch' + (s.motion ? '' : ' on') + '" data-act="toggleMotion" role="switch" aria-checked="' + (!s.motion) + '" aria-label="' + esc(t('motion')) + '"></button></div></div>' +
     '</div>' +
@@ -878,7 +1077,7 @@ function applySettings() {
   document.documentElement.dir = lang === 'en' ? 'ltr' : 'rtl';
   document.body.dir = lang === 'en' ? 'ltr' : 'rtl';
   document.documentElement.setAttribute('data-scale', String(s.scale));
-  document.documentElement.setAttribute('data-theme', s.contrast ? 'contrast' : 'light');
+  document.documentElement.setAttribute('data-theme', (s.theme === 'night' || s.contrast) ? 'night' : 'light');
   document.documentElement.setAttribute('data-motion', s.motion ? 'on' : 'off');
   var meta = document.querySelector('meta[name="theme-color"]');
   if (meta) meta.setAttribute('content', s.contrast ? '#061A19' : '#0E3B3A');
@@ -899,8 +1098,194 @@ function render() {
   else if (view === 'map') html = mapHTML();
   else if (view === 'patterns') html = patternsHTML();
   else if (view === 'settings') html = settingsHTML();
+  else if (view === 'more') html = moreHTML();
+  else if (view === 'nutrition') html = offerHTML('nutrition');
+  else if (view === 'support') html = offerHTML('support');
+  else if (view === 'visit') html = visitHTML();
+  else if (view === 'factors') html = factorsHTML();
+  else if (view === 'helped') html = helpedHTML();
+  else if (view === 'meds') html = medsHTML();
+  else if (view === 'notes') html = notesHTML();
   else html = homeHTML();
   app.innerHTML = html + navHTML();
+}
+
+/* ---------- inner pages ---------- */
+function pageTop(titleKey, lead) {
+  return '<div class="topbar"><button class="icon-btn" data-act="back" aria-label="' + esc(t('cancel')) + '">' + I.arrow + '</button>' +
+    '<div class="brand"><div><div class="brand-name">' + t(titleKey) + '</div>' +
+    (lead ? '<div class="brand-sub">' + esc(lead) + '</div>' : '') + '</div></div>' +
+    '<div class="topbar-actions"><button class="icon-btn" data-act="go" data-view="settings" aria-label="' + esc(t('settingsTitle')) + '">' + I.gear + '</button></div></div>';
+}
+function moreHTML() {
+  return '<div class="screen">' + header() +
+    '<div><h1 class="onb-title" style="font-size:1.5rem">' + t('more') + '</h1><p class="hint" style="margin-top:4px">' + t('moreSub') + '</p></div>' +
+    '<div class="list-card">' +
+    listRow('visit', I.stetho, 'bg-olive', 'shape-squircle', 'toolVisit', 'toolVisitS') +
+    listRow('helped', I.heart, 'bg-terra', 'shape-pill', 'toolHelped', 'toolHelpedS') +
+    listRow('factors', I.wave, 'bg-sky', 'shape-squircle', 'toolFactors', 'toolFactorsS') +
+    listRow('meds', I.pill, 'bg-plum', 'shape-pill', 'toolMeds', 'toolMedsS') +
+    listRow('notes', I.note, 'bg-sage', 'shape-squircle', 'toolNotes', 'toolNotesS') +
+    '</div>' +
+    '<div class="list-card">' +
+    listRow('nutrition', I.leaf, 'bg-sage', 'shape-squircle', 'posterNutrition', 'posterNutritionS') +
+    listRow('support', I.heart, 'bg-plum', 'shape-pill', 'posterSupport', 'posterSupportS') +
+    '</div>' +
+    '<div class="list-card">' +
+    listRow('settings', I.gear, 'bg-gold', 'shape-squircle', 'toolSettings', 'toolSettingsS') +
+    '</div>' +
+    '<p class="disclaimer">' + t('aboutText') + '</p></div>';
+}
+function offerHTML(kind) {
+  var nut = kind === 'nutrition';
+  var title = nut ? t('posterNutrition') : t('posterSupport');
+  var lead = nut ? t('nutritionLead') : t('supportLead');
+  var bullets = nut ? [t('nutritionB1'), t('nutritionB2'), t('nutritionB3'), t('nutritionB4')] : [t('supportB1'), t('supportB2'), t('supportB3'), t('supportB4')];
+  var nots = nut ? [t('nutritionN1'), t('nutritionN2'), t('nutritionN3')] : [t('supportN1'), t('supportN2'), t('supportN3')];
+  var msg = nut ? t('waMsgNutrition') : t('waMsgSupport');
+  return '<div class="screen">' + pageTop(title, t('railCare')) +
+    '<div class="offer-hero ' + (nut ? 'bg-sage' : 'bg-plum') + '">' +
+    '<span class="offer-badge">' + t('offBadge') + '</span>' +
+    '<div class="offer-t">' + t(title) + '</div>' +
+    '<p class="offer-lead">' + lead + '</p></div>' +
+    '<a class="btn wa block" href="' + waLink(msg) + '" target="_blank" rel="noopener">' + I.wa + ' ' + t('subscribe') + '</a>' +
+    '<div class="card"><div class="card-title">' + I.check + t('offerIncludes') + '</div><ul class="bullets">' +
+    bullets.map(function (b) { return '<li>' + b + '</li>'; }).join('') + '</ul></div>' +
+    '<div class="card"><div class="card-title">' + I.alert + t('offerNot') + '</div><ul class="bullets muted">' +
+    nots.map(function (b) { return '<li>' + b + '</li>'; }).join('') + '</ul></div>' +
+    '<a class="btn wa block" href="' + waLink(msg) + '" target="_blank" rel="noopener">' + I.wa + ' ' + t('subscribe') + '</a>' +
+    '<p class="disclaimer" style="text-align:center">' + t('offerFine') + '</p>' +
+    '<a class="rail-more" style="justify-content:center;display:flex" href="#more" data-act="go" data-view="more">' + t('more') + I.arrow + '</a></div>';
+}
+function visitRange(n) {
+  var data = series(n), out = { pain: avg(data.map(function (x) { return x.pain; })), fat: avg(data.map(function (x) { return x.fatigue; })),
+    sleep: avg(data.map(function (x) { return x.sleep == null ? null : x.sleep + 1; })), days: data.filter(function (x) { return x.logged; }).length,
+    areas: [], flares: 0 };
+  var tally = {};
+  data.forEach(function (x) { var b = db.body[x.k] || {}; Object.keys(b).forEach(function (id) { tally[id] = (tally[id] || 0) + 1; }); });
+  out.areas = Object.keys(tally).sort(function (a, b) { return tally[b] - tally[a]; }).slice(0, 3).map(function (id) { return { id: id, n: tally[id] }; });
+  out.flares = db.flares.filter(function (f) { return key(new Date(f.start)) >= data[0].k; }).length;
+  return out;
+}
+function visitSummaryText() {
+  var s = visitRange(28);
+  var lines = [t('visitTitle') + ' · ' + fmtDate(addDays(today(), -27), true) + ' → ' + fmtDate(today(), true)];
+  lines.push(t('visitPain') + ': ' + (s.pain == null ? '—' : num(s.pain)) + ' / 10');
+  lines.push(t('visitFatigue') + ': ' + (s.fat == null ? '—' : num(s.fat)) + ' / 10');
+  lines.push(t('visitSleep') + ': ' + (s.sleep == null ? '—' : num(s.sleep)) + ' / 5');
+  lines.push(t('visitDays') + ': ' + s.days);
+  if (s.areas.length) lines.push(t('visitAreas') + ': ' + s.areas.map(function (a) { return t('region' + a.id.charAt(0).toUpperCase() + a.id.slice(1)) + ' (' + a.n + ')'; }).join('، '));
+  if (s.flares) lines.push(t('visitFlares') + ': ' + s.flares);
+  if (db.questions.length) { lines.push(t('visitQuestions') + ':'); db.questions.forEach(function (q) { lines.push('- ' + q); }); }
+  return lines.join('\n');
+}
+function visitHTML() {
+  var s = visitRange(28);
+  var qs = db.questions.length
+    ? db.questions.map(function (q, i) { return '<div class="qrow"><span>' + esc(q) + '</span><button class="qdel" data-act="delQ" data-i="' + i + '" aria-label="' + esc(t('del')) + '">' + I.close + '</button></div>'; }).join('')
+    : '<p class="hint">' + t('visitAddQ') + '</p>';
+  return '<div class="screen">' + pageTop('visitTitle', t('visitPeriod')) +
+    '<p class="hint">' + t('visitLead') + '</p>' +
+    '<div class="metrics">' +
+    metricCard('visitPain', s.pain, t('of10'), 'pain') +
+    metricCard('visitFatigue', s.fat, t('of10'), 'fatigue') +
+    metricCard('visitSleep', s.sleep, t('of5'), 'sleep') +
+    metricCard('visitDays', s.days, t('dayUnit'), 'days') + '</div>' +
+    '<div class="card"><div class="card-title">' + I.body + t('visitAreas') + '</div>' +
+    (s.areas.length ? '<div class="chips two">' + s.areas.map(function (a) {
+      return '<span class="pill" style="justify-content:center">' + esc(t('region' + a.id.charAt(0).toUpperCase() + a.id.slice(1))) + ' · ' + a.n + '</span>';
+    }).join('') + '</div>' : '<p class="hint">' + t('noData') + '</p>') +
+    (s.flares ? '<div class="autosave" style="margin-top:10px">' + I.flame + '<span>' + t('visitFlares') + ': ' + s.flares + '</span></div>' : '') + '</div>' +
+    '<div class="card"><div class="card-title">' + I.note + t('visitQuestions') + '</div>' + qs +
+    '<div style="display:flex;gap:8px;margin-top:12px"><input class="field-input" id="qInput" placeholder="' + esc(t('visitQPh')) + '">' +
+    '<button class="btn small" data-act="addQ">' + t('add') + '</button></div></div>' +
+    '<button class="btn secondary block" data-act="copyVisit">' + I.note + ' ' + t('visitCopy') + '</button>' +
+    '<p class="disclaimer">' + t('visitFine') + '</p></div>';
+}
+function factorsHTML() {
+  var k = today();
+  if (!db.factors[k]) db.factors[k] = {};
+  var f = db.factors[k];
+  var past = Object.keys(db.factors).filter(function (x) { return x < k && Object.keys(db.factors[x]).length; }).sort().reverse().slice(0, 5);
+  return '<div class="screen">' + pageTop('factorsTitle', fmtDate(k)) +
+    '<p class="hint">' + t('factorsLead') + '</p>' +
+    '<div class="card">' +
+    fieldBlock('stress', f.stress != null ? f.stress + '<span>/10</span>' : '', scaleHTML('stress', f.stress, { label: t('stress') })) +
+    fieldBlock('activity', f.activity != null ? f.activity + '<span>/10</span>' : '', scaleHTML('activity', f.activity, { label: t('activity') })) +
+    fieldBlock('weather', '', chipsHTML('weather', t('weatherO'), f.weather)) +
+    '</div>' +
+    '<div class="card"><div class="card-title">' + I.leaf + t('food') + '</div>' +
+    '<textarea class="note-input" id="foodInput" rows="2" placeholder="' + esc(t('notePlaceholder')) + '">' + esc(f.food || '') + '</textarea>' +
+    '<div class="card-title" style="margin:16px 0 8px">' + I.spark + t('other') + '</div>' +
+    '<textarea class="note-input" id="otherInput" rows="2" placeholder="' + esc(t('notePlaceholder')) + '">' + esc(f.other || '') + '</textarea></div>' +
+    (past.length ? '<div class="card"><div class="card-title">' + t('helpedPast') + '</div>' + past.map(function (d) {
+      var x = db.factors[d];
+      return '<div class="today-row"><span class="t-l">' + fmtDate(d, true) + '</span><span class="t-v">' +
+        (x.stress != null ? t('stress') + ' ' + x.stress + ' · ' : '') + (x.activity != null ? t('activity') + ' ' + x.activity : '') + '</span></div>';
+    }).join('') + '</div>' : '') +
+    '<p class="disclaimer">' + t('disclaimerPatterns') + '</p></div>';
+}
+function helpedHTML() {
+  var k = today(), list = db.helped[k] || [];
+  var past = Object.keys(db.helped).filter(function (x) { return x < k && db.helped[x].length; }).sort().reverse().slice(0, 7);
+  return '<div class="screen">' + pageTop('helpedTitle', fmtDate(k)) +
+    '<p class="hint">' + t('helpedLead') + '</p>' +
+    '<div class="card"><div class="card-title">' + I.heart + t('helpedTitle') + '</div>' +
+    (list.length ? list.map(function (h, i) {
+      return '<div class="qrow"><span>' + esc(h.text) + '</span><button class="qdel" data-act="delHelped" data-i="' + i + '" aria-label="' + esc(t('del')) + '">' + I.close + '</button></div>';
+    }).join('') : '<p class="hint">' + t('helpedEmpty') + '</p>') +
+    '<div style="display:flex;gap:8px;margin-top:12px"><input class="field-input" id="helpedInput" placeholder="' + esc(t('helpedPh')) + '">' +
+    '<button class="btn small" data-act="addHelped">' + t('helpedAdd') + '</button></div></div>' +
+    (past.length ? '<div class="card"><div class="card-title">' + t('helpedPast') + '</div>' + past.map(function (d) {
+      return '<div class="today-row" style="align-items:flex-start"><span class="t-l">' + fmtDate(d, true) + '</span><span class="t-v" style="font-weight:500;text-align:end">' +
+        db.helped[d].map(function (h) { return esc(h.text); }).join(' · ') + '</span></div>';
+    }).join('') + '</div>' : '') + '</div>';
+}
+function icsFor(v) {
+  function pad(n) { return String(n).padStart(2, '0'); }
+  var date = (v.date || today()).replace(/-/g, '');
+  var time = (v.time || '09:00').replace(':', '');
+  var start = date + 'T' + time + '00';
+  var endH = (parseInt(time.slice(0, 2), 10) + 1) % 24;
+  var end = date + 'T' + pad(endH) + time.slice(2) + '00';
+  var stamp = new Date().toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+  return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//rifqa//AR', 'BEGIN:VEVENT', 'UID:' + Date.now() + '@rifqa',
+    'DTSTAMP:' + stamp, 'DTSTART:' + start, 'DTEND:' + end, 'SUMMARY:' + (v.title || ''), 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+}
+function medsHTML() {
+  return '<div class="screen">' + pageTop('medsTitle', t('medsLead')) +
+    '<div class="card"><div class="card-title">' + I.pill + t('medsTitle') + '</div>' +
+    (db.meds.length ? db.meds.map(function (m, i) {
+      return '<div class="qrow"><span><b>' + esc(m.name) + '</b>' + (m.dose ? ' · ' + esc(m.dose) : '') + (m.times ? '<br><span class="hint">' + esc(m.times) + '</span>' : '') + '</span>' +
+        '<button class="qdel" data-act="delMed" data-i="' + i + '" aria-label="' + esc(t('del')) + '">' + I.close + '</button></div>';
+    }).join('') : '<p class="hint">' + t('noMeds') + '</p>') +
+    '<div style="display:flex;flex-direction:column;gap:8px;margin-top:12px">' +
+    '<input class="field-input" id="medName" placeholder="' + esc(t('medName')) + '">' +
+    '<input class="field-input" id="medDose" placeholder="' + esc(t('medDose')) + '">' +
+    '<input class="field-input" id="medTimes" placeholder="' + esc(t('medTimes')) + '">' +
+    '<button class="btn small" data-act="addMed">' + t('add') + '</button></div></div>' +
+    '<div class="card"><div class="card-title">' + I.cal + t('visitsTitle') + '</div>' +
+    (db.visits.length ? db.visits.map(function (v, i) {
+      return '<div class="qrow"><span><b>' + esc(v.title) + '</b><br><span class="hint">' + esc(v.date || '') + ' · ' + esc(v.time || '') + '</span></span>' +
+        '<span style="display:flex;gap:6px"><button class="btn small secondary" data-act="ics" data-i="' + i + '">' + I.cal + '</button>' +
+        '<button class="qdel" data-act="delVisit" data-i="' + i + '" aria-label="' + esc(t('del')) + '">' + I.close + '</button></span></div>';
+    }).join('') : '<p class="hint">' + t('noVisits') + '</p>') +
+    '<div style="display:flex;flex-direction:column;gap:8px;margin-top:12px">' +
+    '<input class="field-input" id="visTitle" placeholder="' + esc(t('visitName')) + '">' +
+    '<div style="display:flex;gap:8px"><input class="field-input" id="visDate" type="date"><input class="field-input" id="visTime" type="time"></div>' +
+    '<button class="btn small" data-act="addVisit">' + t('add') + '</button></div></div>' +
+    '<p class="disclaimer">' + t('medsLead') + '</p></div>';
+}
+function notesHTML() {
+  var q = (db.settings._noteQuery || '').trim().toLowerCase();
+  var keys = Object.keys(db.days).filter(function (k) { return (db.days[k].note || '').trim(); }).sort().reverse();
+  if (q) keys = keys.filter(function (k) { return (db.days[k].note || '').toLowerCase().indexOf(q) >= 0; });
+  return '<div class="screen">' + pageTop('notesTitle', t('toolNotesS')) +
+    '<div style="display:flex;gap:8px"><input class="field-input" id="noteSearch" value="' + esc(db.settings._noteQuery || '') + '" placeholder="' + esc(t('searchPh')) + '">' + '</div>' +
+    '<div class="card">' + (keys.length ? keys.slice(0, 60).map(function (k) {
+      return '<div class="today-row" style="align-items:flex-start"><span class="t-l" style="min-width:70px">' + fmtDate(k, true) + '</span>' +
+        '<span style="text-align:end;flex:1">' + esc(db.days[k].note) + '</span></div>';
+    }).join('') : '<p class="hint">' + (q ? t('noResults') : t('noNotes')) + '</p>') + '</div></div>';
 }
 
 /* ---------- events ---------- */
@@ -924,6 +1309,7 @@ document.addEventListener('click', function (e) {
       break;
     case 'setScale': db.settings.scale = parseInt(el.getAttribute('data-scale'), 10); save(); applySettings(); render(); break;
     case 'toggleContrast': db.settings.contrast = !db.settings.contrast; save(); applySettings(); render(); break;
+    case 'setTheme': db.settings.theme = el.getAttribute('data-theme'); db.settings.contrast = false; save(); applySettings(); render(); break;
     case 'toggleMotion': db.settings.motion = !db.settings.motion; save(); applySettings(); render(); break;
     case 'saveContact':
       var n = ($('#cName') || {}).value || '', p = ($('#cPhone') || {}).value || '';
@@ -937,8 +1323,13 @@ document.addEventListener('click', function (e) {
     case 'set':
       field = el.getAttribute('data-field'); val = parseInt(el.getAttribute('data-val'), 10);
       k = today();
-      if (field === 'sleep' || field === 'mood') day(k)[field] = val;
-      else day(k)[field] = val;
+      if (field === 'stress' || field === 'activity' || field === 'weather') {
+        if (!db.factors[k]) db.factors[k] = {};
+        db.factors[k][field] = val;
+        save(); render(); toast(t('factorsSaved'));
+        break;
+      }
+      day(k)[field] = val;
       day(k).updatedAt = Date.now();
       save();
       render();
@@ -1000,10 +1391,73 @@ document.addEventListener('keydown', function (e) {
   if (e.key === 'Escape') { closeSheet(); if (flareOpen) closeFlare(); }
 });
 
+/* ---------- v2 handlers ---------- */
+document.addEventListener('click', function (e) {
+  var el = e.target.closest ? e.target.closest('[data-act]') : null;
+  if (!el) return;
+  var act = el.getAttribute('data-act');
+  var k = today();
+  if (act === 'back') { setView(view === 'more' ? 'home' : 'more'); return; }
+  if (act === 'addQ') {
+    var qi = $('#qInput'); if (qi && qi.value.trim()) { db.questions.push(qi.value.trim()); save(); render(); }
+    return;
+  }
+  if (act === 'delQ') { db.questions.splice(parseInt(el.getAttribute('data-i'), 10), 1); save(); render(); return; }
+  if (act === 'copyVisit') {
+    var txt = visitSummaryText();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(function () { toast(t('visitCopied')); }, function () { toast(t('visitCopy')); });
+    } else { toast(t('visitCopy')); }
+    return;
+  }
+  if (act === 'addHelped') {
+    var hi = $('#helpedInput');
+    if (hi && hi.value.trim()) { if (!db.helped[k]) db.helped[k] = []; db.helped[k].push({ text: hi.value.trim(), at: Date.now() }); save(); render(); }
+    return;
+  }
+  if (act === 'delHelped') { if (db.helped[k]) db.helped[k].splice(parseInt(el.getAttribute('data-i'), 10), 1); save(); render(); return; }
+  if (act === 'addMed') {
+    var mn = $('#medName'), md = $('#medDose'), mt = $('#medTimes');
+    if (mn && mn.value.trim()) {
+      db.meds.push({ name: mn.value.trim(), dose: md ? md.value.trim() : '', times: mt ? mt.value.trim() : '' });
+      save(); render();
+    }
+    return;
+  }
+  if (act === 'delMed') { db.meds.splice(parseInt(el.getAttribute('data-i'), 10), 1); save(); render(); return; }
+  if (act === 'addVisit') {
+    var vt = $('#visTitle'), vd = $('#visDate'), vtm = $('#visTime');
+    if (vt && vt.value.trim() && vd && vd.value) {
+      db.visits.push({ title: vt.value.trim(), date: vd.value, time: (vtm && vtm.value) || '09:00' });
+      db.visits.sort(function (a, b) { return (a.date + a.time) < (b.date + b.time) ? -1 : 1; });
+      save(); render();
+    }
+    return;
+  }
+  if (act === 'delVisit') { db.visits.splice(parseInt(el.getAttribute('data-i'), 10), 1); save(); render(); return; }
+  if (act === 'ics') {
+    var v = db.visits[parseInt(el.getAttribute('data-i'), 10)];
+    if (v) download('visit-' + (v.date || today()) + '.ics', icsFor(v), 'text/calendar;charset=utf-8');
+    return;
+  }
+});
+document.addEventListener('input', function (e) {
+  var id = e.target && e.target.id;
+  if (id === 'foodInput' || id === 'otherInput') {
+    var k = today(); if (!db.factors[k]) db.factors[k] = {};
+    db.factors[k][id === 'foodInput' ? 'food' : 'other'] = e.target.value; save();
+  } else if (id === 'noteSearch') {
+    db.settings._noteQuery = e.target.value; save();
+    render();
+    var el = $('#noteSearch');
+    if (el) { el.focus(); var n = el.value.length; try { el.setSelectionRange(n, n); } catch (err) { } }
+  }
+});
+
 /* ---------- boot ---------- */
 applySettings();
 var initial = (location.hash || '').replace('#', '');
-if (['home', 'checkin', 'map', 'patterns', 'settings'].indexOf(initial) >= 0) view = initial;
+if (VIEWS.indexOf(initial) >= 0) view = initial;
 render();
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function () {
@@ -1012,6 +1466,6 @@ if ('serviceWorker' in navigator) {
 }
 window.addEventListener('hashchange', function () {
   var v = (location.hash || '').replace('#', '');
-  if (['home', 'checkin', 'map', 'patterns', 'settings'].indexOf(v) >= 0 && v !== view) { view = v; render(); }
+  if (VIEWS.indexOf(v) >= 0 && v !== view) { view = v; render(); }
 });
 })();
