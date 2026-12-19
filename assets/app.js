@@ -46,7 +46,7 @@ ar: {
   flareCta: 'أنا في نوبة ألم', flareTitle: 'إحنا معاك', flareCtaSub: 'ندخّلك وضع مبسط: تنفّس، راحة، وأهم حاجة واحدة بس.',
   quickLog: 'تسجيل النهارده', quickLogSub: '20 ثانية',
   quickMap: 'خريطة الجسم', quickMapSub: 'حددي مكان الألم',
-  quickPatterns: 'الأنماط', quickPatternsSub: 'آخر 7 و30 يوم',
+  quickPatterns: 'الأنماط', quickPatternsSub: '7 أيام و30 يوم',
   oneThingLabel: 'أهم حاجة واحدة النهارده', oneThingEmpty: 'لسه ما كتبتيش حاجة. مش لازم.',
   privacyLine: 'كل حاجة على جهازك. مفيش حساب ومفيش سيرفر.',
   installTitle: 'ضيفي رِفقة على شاشتك',
