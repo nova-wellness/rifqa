@@ -250,6 +250,7 @@ ar: {
   posterNutrition: 'التوعية الغذائية', posterNutritionS: 'جلسات توعية جماعية',
   posterSupport: 'الدعم النفسي', posterSupportS: 'توعية ومهارات تعامل',
   posterVisit: 'زيارة الطبيب', posterVisitS: 'ملخص من سجلاتك',
+  offBadgeNote: 'التفاصيل على واتساب',
   adLabel: 'إعلان', adTitle: 'مساحة إعلانية', adText: 'مكان متاح لعيادة أو معمل أو مختص.',
   adCta: 'للاستفسار عن الإعلان', adWa: 'واتساب',
   toolVisit: 'زيارة الطبيب', toolVisitS: 'ملخص تقرأيه أو توريه للطبيب',
@@ -313,6 +314,7 @@ en: {
   posterNutrition: 'Nutrition awareness', posterNutritionS: 'group awareness sessions',
   posterSupport: 'Psychological support', posterSupportS: 'awareness and coping skills',
   posterVisit: 'Doctor visit', posterVisitS: 'a summary from your records',
+  offBadgeNote: 'Details on WhatsApp',
   adLabel: 'Ad', adTitle: 'Advertising space', adText: 'Available for a clinic, lab or practitioner.',
   adCta: 'Ask about this space', adWa: 'WhatsApp',
   toolVisit: 'Doctor visit', toolVisitS: 'a summary to read out or hand over',
@@ -601,7 +603,7 @@ function art(kind, c1, c2) {
 }
 function poster(kind, c1, c2, title, sub, view, badge) {
   return '<a class="poster" href="#' + view + '" data-act="go" data-view="' + view + '">' +
-    '<div class="poster-art">' + art(kind, c1, c2) + (badge ? '<span class="poster-badge">' + esc(badge) + '</span>' : '') + '</div>' +
+    '<div class="poster-art">' + art(kind, c1, c2) + (badge ? '<span class="poster-badge">' + esc(badge) + '</span><span class="poster-note">' + esc(t('offBadgeNote')) + '</span>' : '') + '</div>' +
     '<div class="poster-body"><div class="poster-t">' + esc(title) + '</div><div class="poster-s">' + esc(sub) + '</div></div></a>';
 }
 function railHead(titleKey, subKey, moreView) {
@@ -635,15 +637,15 @@ function homeHTML() {
     '</div></div>';
 
   var rail1 = '<div class="rail">' + railHead('railToday', 'railTodaySub') + '<div class="rail-scroll">' +
-    poster('log', '#6B7A3E', '#3A4522', t('posterLog'), has ? t('posterLogDone') : t('posterLogNew'), 'checkin') +
-    poster('map', '#4E7A9E', '#2C4A66', t('posterMap'), t('posterMapS'), 'map') +
-    poster('patterns', '#7C6BA6', '#4E4275', t('posterPatterns'), t('posterPatternsS'), 'patterns') +
+    poster('log', '#5A6B33', '#33401F', t('posterLog'), has ? t('posterLogDone') : t('posterLogNew'), 'checkin') +
+    poster('map', '#7C8F4A', '#48551F', t('posterMap'), t('posterMapS'), 'map') +
+    poster('patterns', '#3E4A26', '#232B14', t('posterPatterns'), t('posterPatternsS'), 'patterns') +
     '</div></div>';
 
   var rail2 = '<div class="rail">' + railHead('railCare', 'railCareSub', 'more') + '<div class="rail-scroll">' +
     poster('nutrition', '#8FA65A', '#55632C', t('posterNutrition'), t('posterNutritionS'), 'nutrition', t('offBadge')) +
-    poster('support', '#A98CC0', '#5F4A78', t('posterSupport'), t('posterSupportS'), 'support', t('offBadge')) +
-    poster('visit', '#C9A227', '#8C6E10', t('posterVisit'), t('posterVisitS'), 'visit') +
+    poster('support', '#C9A227', '#8C6E10', t('posterSupport'), t('posterSupportS'), 'support', t('offBadge')) +
+    poster('visit', '#C7B98D', '#93865C', t('posterVisit'), t('posterVisitS'), 'visit') +
     '</div></div>';
 
   var ad = '<div class="adcard"><div class="ad-top"><span class="ad-badge">' + t('adLabel') + '</span><span class="ad-kicker">' + t('adTitle') + '</span></div>' +
@@ -653,9 +655,9 @@ function homeHTML() {
   var tools = '<div class="rail">' + railHead('railTools', 'railToolsSub') +
     '<div class="list-card">' +
     listRow('visit', I.stetho, 'bg-olive', 'shape-squircle', 'toolVisit', 'toolVisitS') +
-    listRow('helped', I.heart, 'bg-terra', 'shape-pill', 'toolHelped', 'toolHelpedS') +
-    listRow('factors', I.wave, 'bg-sky', 'shape-squircle', 'toolFactors', 'toolFactorsS') +
-    listRow('meds', I.pill, 'bg-plum', 'shape-pill', 'toolMeds', 'toolMedsS') +
+    listRow('helped', I.heart, 'bg-cream', 'shape-pill', 'toolHelped', 'toolHelpedS') +
+    listRow('factors', I.wave, 'bg-deep', 'shape-squircle', 'toolFactors', 'toolFactorsS') +
+    listRow('meds', I.pill, 'bg-sand', 'shape-pill', 'toolMeds', 'toolMedsS') +
     listRow('notes', I.note, 'bg-sage', 'shape-squircle', 'toolNotes', 'toolNotesS') +
     listRow('settings', I.gear, 'bg-gold', 'shape-squircle', 'toolSettings', 'toolSettingsS') +
     '</div></div>';
@@ -1122,14 +1124,14 @@ function moreHTML() {
     '<div><h1 class="onb-title" style="font-size:1.5rem">' + t('more') + '</h1><p class="hint" style="margin-top:4px">' + t('moreSub') + '</p></div>' +
     '<div class="list-card">' +
     listRow('visit', I.stetho, 'bg-olive', 'shape-squircle', 'toolVisit', 'toolVisitS') +
-    listRow('helped', I.heart, 'bg-terra', 'shape-pill', 'toolHelped', 'toolHelpedS') +
-    listRow('factors', I.wave, 'bg-sky', 'shape-squircle', 'toolFactors', 'toolFactorsS') +
-    listRow('meds', I.pill, 'bg-plum', 'shape-pill', 'toolMeds', 'toolMedsS') +
+    listRow('helped', I.heart, 'bg-cream', 'shape-pill', 'toolHelped', 'toolHelpedS') +
+    listRow('factors', I.wave, 'bg-deep', 'shape-squircle', 'toolFactors', 'toolFactorsS') +
+    listRow('meds', I.pill, 'bg-sand', 'shape-pill', 'toolMeds', 'toolMedsS') +
     listRow('notes', I.note, 'bg-sage', 'shape-squircle', 'toolNotes', 'toolNotesS') +
     '</div>' +
     '<div class="list-card">' +
     listRow('nutrition', I.leaf, 'bg-sage', 'shape-squircle', 'posterNutrition', 'posterNutritionS') +
-    listRow('support', I.heart, 'bg-plum', 'shape-pill', 'posterSupport', 'posterSupportS') +
+    listRow('support', I.heart, 'bg-olive', 'shape-pill', 'posterSupport', 'posterSupportS') +
     '</div>' +
     '<div class="list-card">' +
     listRow('settings', I.gear, 'bg-gold', 'shape-squircle', 'toolSettings', 'toolSettingsS') +
@@ -1144,7 +1146,7 @@ function offerHTML(kind) {
   var nots = nut ? [t('nutritionN1'), t('nutritionN2'), t('nutritionN3')] : [t('supportN1'), t('supportN2'), t('supportN3')];
   var msg = nut ? t('waMsgNutrition') : t('waMsgSupport');
   return '<div class="screen">' + pageTop(title, t('railCare')) +
-    '<div class="offer-hero ' + (nut ? 'bg-sage' : 'bg-plum') + '">' +
+    '<div class="offer-hero ' + (nut ? 'bg-sage' : 'bg-gold-hero') + '">' +
     '<span class="offer-badge">' + t('offBadge') + '</span>' +
     '<div class="offer-t">' + t(title) + '</div>' +
     '<p class="offer-lead">' + lead + '</p></div>' +
