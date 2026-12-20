@@ -84,6 +84,9 @@ ar: {
   metricPain: 'متوسط الألم', metricFatigue: 'متوسط التعب', metricSleep: 'متوسط النوم', metricDays: 'أيام سجّلتي فيها',
   of10: 'من 10', of5: 'من 5', dayUnit: 'يوم',
   chartPain: 'الألم', chartFatigue: 'التعب', chartSleep: 'النوم',
+  emptyPatternsT: 'لسه مفيش حاجة تتقري',
+  emptyPatternsS: 'الأنماط بتتبني من تسجيلك اليومي. أول يوم تسجّليه، هتبدأي تشوفي متوسطاتك ورسوماتك هنا.',
+  emptyPatternsBtn: 'سجّلي النهارده',
   notEnough: 'محتاجين كام يوم تسجيل تاني عشان نبدأ نشوف نمط. مفيش استعجال خالص.',
   noData: 'مفيش بيانات في الفترة دي.',
   avgInsight: 'متوسط الألم في الفترة دي {v} من 10، و{hi} أيام كان الألم فيها 7 أو أكتر.',
@@ -179,6 +182,9 @@ en: {
   of10: 'of 10', of5: 'of 5', dayUnit: 'days',
   chartPain: 'Pain', chartFatigue: 'Fatigue', chartSleep: 'Sleep',
   notEnough: 'A few more logged days and a pattern starts to show. No rush at all.',
+  emptyPatternsT: 'Nothing to read yet',
+  emptyPatternsS: 'Patterns build from your daily check-in. Log the first day and your averages and charts start here.',
+  emptyPatternsBtn: 'Log today',
   noData: 'No data in this range.',
   avgInsight: 'Average pain in this range is {v} of 10, and pain was 7 or more on {hi} days.',
   sleepInsight: 'On {n} days you logged both sleep and pain: pain averaged about {d} points higher on your lower-sleep days. That is a correlation in your own records, not proof that sleep is the cause.',
@@ -404,8 +410,8 @@ function merge(base, over) {
   return out;
 }
 function save() {
-  try { localStorage.setItem(DB_KEY, JSON.stringify(db)); }
-  catch (e) { toast(L === 'ar' ? 'مساحة التخزين مليانة' : 'Storage is full'); }
+  try { localStorage.setItem(DB_KEY, JSON.stringify(db)); return true; }
+  catch (e) { toast(db.settings.lang === 'en' ? 'Storage is full, this change was not saved' : 'مساحة التخزين مليانة، التغيير ده ما اتحفظش'); return false; }
 }
 function L() { return db.settings.lang === 'en' ? 'en' : 'ar'; }
 function t(k) { var s = STR[L()]; return s[k] != null ? s[k] : (STR.ar[k] != null ? STR.ar[k] : k); }
@@ -660,8 +666,9 @@ function art(kind, c1, c2, bigWord, tag, wm, idx) {
     text + '</svg>';
 }
 
-function poster(img, title, sub, view, badge, idx, variant) {
-  return '<a class="poster ' + (variant || 'v-full') + '" href="#' + view + '" data-act="go" data-view="' + view + '" aria-label="' + esc(title) + '">' +
+function poster(img, title, sub, view, badge, idx, variant, tint, tintD) {
+  return '<a class="poster ' + (variant || 'v-full') + '" href="#' + view + '" data-act="go" data-view="' + view + '" aria-label="' + esc(title) + '"' +
+    (tint ? ' style="--tint:' + tint + ';--tint-d:' + (tintD || tint) + '"' : '') + '>' +
     '<span class="poster-media"><img src="img/' + img + '.jpg" alt="" loading="lazy" decoding="async"></span>' +
     '<span class="poster-veil"></span>' +
     (badge ? '<span class="poster-tag">' + esc(badge) + '</span>' : '') +
@@ -700,19 +707,19 @@ function homeHTML() {
     '</div></div>';
 
   var rail1 = '<div class="rail">' + railHead('railToday', 'railTodaySub') + '<div class="rail-scroll">' +
-    poster('poster-checkin', t('posterLog'), has ? t('posterLogDone') : t('posterLogNew'), 'checkin', null, '01', 'v-full') +
-    poster('poster-body', t('posterMap'), t('posterMapS'), 'map', null, '02', 'v-split') +
-    poster('poster-patterns', t('posterPatterns'), t('posterPatternsS'), 'patterns', null, '03', 'v-band') +
+    poster('poster-checkin', t('posterLog'), has ? t('posterLogDone') : t('posterLogNew'), 'checkin', null, '01', 'v-full', '#3B5C7A', '#13293D') +
+    poster('poster-body', t('posterMap'), t('posterMapS'), 'map', null, '02', 'v-split', '#7A4A3A', '#3A211A') +
+    poster('poster-patterns', t('posterPatterns'), t('posterPatternsS'), 'patterns', null, '03', 'v-band', '#4A3C6B', '#221A3A') +
     '</div></div>';
     poster('log', '#1D9BD1', '#0B5F7A', t('bigLog'), t('posterLog'), has ? t('posterLogDone') : t('posterLogNew'), 'checkin', null, (has && d.pain != null) ? String(d.pain) : '', '01') +
     poster('map', '#0FA3A8', '#08424F', t('bigMap'), t('posterMap'), t('posterMapS'), 'map', null, '', '02') +
     poster('patterns', '#38B8C9', '#0B6E86', t('bigPatterns'), t('posterPatterns'), t('posterPatternsS'), 'patterns', null, '', '03') +
     '</div></div>';
 
-  var rail2 = '<div class="rail">' + railHead('railCare', 'railCareSub', 'more') + '<div class="rail-scroll">' +
-    poster('poster-nutrition', t('posterNutrition'), t('posterNutritionS'), 'nutrition', t('offBadge'), '04', 'v-inset') +
-    poster('poster-support', t('posterSupport'), t('posterSupportS'), 'support', t('offBadge'), '05', 'v-full') +
-    poster('poster-visit', t('posterVisit'), t('posterVisitS'), 'visit', null, '06', 'v-top') +
+  var rail2 = '<div class="rail w2">' + railHead('railCare', 'railCareSub', 'more') + '<div class="rail-scroll">' +
+    poster('poster-nutrition', t('posterNutrition'), t('posterNutritionS'), 'nutrition', t('offBadge'), '04', 'v-inset', '#2F6B4A', '#123726') +
+    poster('poster-support', t('posterSupport'), t('posterSupportS'), 'support', t('offBadge'), '05', 'v-full', '#2E5E7A', '#102A3A') +
+    poster('poster-visit', t('posterVisit'), t('posterVisitS'), 'visit', null, '06', 'v-top', '#8A5A2B', '#3A2312') +
     '</div></div>';
     poster('nutrition', '#7FD6C8', '#12857F', t('bigNutrition'), t('posterNutrition'), t('posterNutritionS'), 'nutrition', t('offBadge'), '', '04') +
     poster('support', '#4FA8E0', '#1B5E8C', t('bigSupport'), t('posterSupport'), t('posterSupportS'), 'support', t('offBadge'), '', '05') +
@@ -912,6 +919,9 @@ function patternsHTML() {
     '<p class="hint" style="margin-top:4px">' + t('patternsSub') + '</p></div>' +
     '<div class="seg"><button data-act="range" data-range="7" class="' + (range === 7 ? 'on' : '') + '">' + t('range7') + '</button>' +
     '<button data-act="range" data-range="30" class="' + (range === 30 ? 'on' : '') + '">' + t('range30') + '</button></div>' +
+    (daysLogged === 0 ? '<div class="card empty-card"><div class="card-title">' + t('emptyPatternsT') + '</div>' +
+      '<p class="hint" style="margin-top:6px">' + t('emptyPatternsS') + '</p>' +
+      '<a class="btn accent" style="margin-top:12px" href="#checkin" data-act="go" data-view="checkin">' + t('emptyPatternsBtn') + '</a></div>' : '') +
     metrics +
     chartHTML('chartPain', painVals, 'pain', 10, axis) +
     chartHTML('chartFatigue', fatVals, 'fatigue', 10, axis) +
@@ -1389,7 +1399,7 @@ document.addEventListener('click', function (e) {
     case 'toggleMotion': db.settings.motion = !db.settings.motion; save(); applySettings(); render(); break;
     case 'saveContact':
       var n = ($('#cName') || {}).value || '', p = ($('#cPhone') || {}).value || '';
-      db.settings.contact = { name: n.trim(), phone: p.trim() }; save(); toast(t('savedContact'));
+      db.settings.contact = { name: n.trim(), phone: p.trim() }; if (save()) toast(t('savedContact'));
       break;
     case 'exportJson': exportJson(); break;
     case 'exportCsv': exportCsv(); break;
@@ -1402,14 +1412,13 @@ document.addEventListener('click', function (e) {
       if (field === 'stress' || field === 'activity' || field === 'weather') {
         if (!db.factors[k]) db.factors[k] = {};
         db.factors[k][field] = val;
-        save(); render(); toast(t('factorsSaved'));
+        if (save()) toast(t('factorsSaved')); render();
         break;
       }
       day(k)[field] = val;
       day(k).updatedAt = Date.now();
-      save();
+      if (save()) toast(t('saved'));
       render();
-      toast(t('saved'));
       break;
     case 'side': mapSide = el.getAttribute('data-side'); render(); break;
     case 'range': range = parseInt(el.getAttribute('data-range'), 10); render(); break;
