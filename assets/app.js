@@ -60,7 +60,10 @@ ar: {
   oneThingLabel: 'أهم حاجة واحدة النهارده', oneThingEmpty: 'لسه ما كتبتيش حاجة. مش لازم.',
   privacyLine: 'كل حاجة على جهازك. مفيش حساب ومفيش سيرفر.',
   installTitle: 'ضيفي رِفقة على شاشتك',
-  installText: 'آيفون: زر المشاركة ← إضافة إلى الشاشة الرئيسية. أندرويد: قائمة المتصفح ← تثبيت التطبيق.',
+  installBtn: 'ثبت التطبيق', installHint: 'تفتح أسرع، ومن غير شريط المتصفح.',
+  installDone: 'اتثبتت. هتلاقيها على شاشتك.',
+  installRow: 'ثبت التطبيق', installRowSub: 'ضيفي رِفقة على الشاشة الرئيسية',
+  installHelpTitle: 'إزاي تضيفيها', installHelpDone: 'تمام',
   dismiss: 'إخفاء',
   checkTitle: 'تسجيل النهارده', checkSub: 'كل تكة بتتحفظ لوحدها. مش لازم تكمّلي كل حاجة.',
   pain: 'الألم', fatigue: 'التعب', sleep: 'جودة النوم', mood: 'المزاج', fog: 'الضباب الذهني',
@@ -157,7 +160,10 @@ en: {
   oneThingLabel: 'The one thing today', oneThingEmpty: 'Nothing written. That is allowed.',
   privacyLine: 'Everything stays on your device. No account, no server.',
   installTitle: 'Add Rifqa to your home screen',
-  installText: 'iPhone: Share button, then Add to Home Screen. Android: browser menu, then Install app.',
+  installBtn: 'Install app', installHint: 'Opens faster, without the browser bar.',
+  installDone: 'Installed. You will find it on your home screen.',
+  installRow: 'Install app', installRowSub: 'Add Rifqa to your home screen',
+  installHelpTitle: 'How to install', installHelpDone: 'Got it',
   dismiss: 'Dismiss',
   checkTitle: "Today's check-in", checkSub: 'Every tap saves on its own. You do not have to finish.',
   pain: 'Pain', fatigue: 'Fatigue', sleep: 'Sleep quality', mood: 'Mood', fog: 'Brain fog',
@@ -386,6 +392,7 @@ var DEF = { v: 1, onboarded: false, days: {}, body: {}, flares: [], factors: {},
 } };
 var db = load();
 var view = 'home';
+var navDepth = 0, overlayPushed = 0;
 var range = 7;
 var mapSide = 'front';
 var flareOpen = false;
@@ -732,7 +739,6 @@ function homeHTML() {
 
   var tools = '<div class="rail">' + railHead('railTools', 'railToolsSub') +
     '<div class="list-card">' +
-    '<div class="list-card">' +
     listRow('visit', I.stetho, 'bg-teal', 'shape-squircle', 'toolVisit', 'toolVisitS') +
     listRow('helped', I.heart, 'bg-mint', 'shape-pill', 'toolHelped', 'toolHelpedS') +
     listRow('factors', I.wave, 'bg-sky', 'shape-squircle', 'toolFactors', 'toolFactorsS') +
@@ -741,11 +747,7 @@ function homeHTML() {
     listRow('settings', I.gear, 'bg-slate', 'shape-squircle', 'toolSettings', 'toolSettingsS') +
     '</div></div>';
 
-  var install = (!isStandalone() && !db.settings.installDismissed) ?
-    '<div class="banner"><div class="b-ico">' + I.install + '</div><div><b>' + t('installTitle') + '</b><div class="hint">' + t('installText') + '</div></div>' +
-    '<button data-act="dismissInstall" aria-label="' + esc(t('dismiss')) + '">' + I.close + '</button></div>' : '';
-
-  return '<div class="screen">' + header() + hero + rail1 + rail2 + ad + tools + install +
+  return '<div class="screen">' + header() + hero + installStrip() + rail1 + rail2 + ad + tools +
     '<p class="disclaimer" style="text-align:center">' + t('privacyLine') + '</p></div>';
 }
 function listRow(view, icon, bg, shape, titleKey, subKey) {
@@ -827,6 +829,7 @@ function regionEditor(id) {
   var root = $('#sheetRoot');
   root.innerHTML = html;
   document.body.style.overflow = 'hidden';
+  pushOverlay();
 }
 function closeSheet() {
   $('#sheetRoot').innerHTML = '';
@@ -954,6 +957,8 @@ function settingsHTML() {
     '<button data-act="setTheme" data-theme="night" class="' + (s.theme === 'night' ? 'on' : '') + '">' + t('themeNight') + '</button></div></div></div>' +
     '<div class="row"><div><div class="row-t">' + t('motion') + '</div><div class="row-s">' + t('motionSub') + '</div></div>' +
     '<div class="row-r"><button class="switch' + (s.motion ? '' : ' on') + '" data-act="toggleMotion" role="switch" aria-checked="' + (!s.motion) + '" aria-label="' + esc(t('motion')) + '"></button></div></div>' +
+    (isStandalone() ? '' : '<div class="row"><div><div class="row-t">' + t('installRow') + '</div><div class="row-s">' + t('installRowSub') + '</div></div>' +
+      '<div class="row-r"><button class="btn secondary small" data-act="installNow">' + t('installBtn') + '</button></div></div>') +
     '</div>' +
     '<div class="card"><div class="card-title">' + I.phone + t('secContact') + '</div>' +
     '<div class="row" style="border-bottom:none;padding-bottom:8px"><input class="field-input" id="cName" value="' + esc(c.name) + '" placeholder="' + esc(t('contactName')) + '" aria-label="' + esc(t('contactName')) + '"></div>' +
@@ -1056,6 +1061,7 @@ function openFlare() {
   }
   $('#flareRoot').innerHTML = flareHTML();
   document.body.style.overflow = 'hidden';
+  pushOverlay();
 }
 function closeFlare() {
   var f = db.flares[db.flares.length - 1];
@@ -1143,11 +1149,13 @@ function askDelete() {
     '<button class="btn" data-act="deleteConfirmed" style="flex:1.3;background:var(--coral)">' + t('confirmYes') + '</button></div></div>';
   $('#sheetRoot').innerHTML = html;
   document.body.style.overflow = 'hidden';
+  pushOverlay();
 }
 function deleteEverything() {
   try { localStorage.removeItem(DB_KEY); } catch (e) { }
   db = JSON.parse(JSON.stringify(DEF));
   closeSheet();
+  overlayPushed = 0;
   applySettings();
   setView('home');
   toast(t('deleted'));
@@ -1168,9 +1176,14 @@ function applySettings() {
 }
 
 /* ---------- render ---------- */
-function setView(v) {
+function setView(v, replace) {
+  if (VIEWS.indexOf(v) < 0) v = 'home';
+  var same = (v === view);
   view = v;
-  try { history.replaceState(null, '', '#' + v); } catch (e) { }
+  try {
+    if (replace || same) history.replaceState({ v: v }, '', '#' + v);
+    else { history.pushState({ v: v }, '', '#' + v); navDepth++; }
+  } catch (e) { }
   render();
   window.scrollTo(0, 0);
 }
@@ -1374,6 +1387,86 @@ function notesHTML() {
     }).join('') : '<p class="hint">' + (q ? t('noResults') : t('noNotes')) + '</p>') + '</div></div>';
 }
 
+/* ---------- install ---------- */
+var deferredPrompt = null;
+function platformSteps() {
+  var ua = navigator.userAgent || '';
+  var en = L() === 'en';
+  var iOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (iOS) return {
+    title: en ? 'Safari or Chrome on iPhone' : 'سفاري أو كروم على الآيفون',
+    steps: en ? ['Tap the share button in the browser bar (a square with an arrow pointing up).',
+      'Scroll down the list and choose "Add to Home Screen".',
+      'Tap "Add" at the top of the screen.']
+      : ['دوسي على زر المشاركة في شريط المتصفح (مربع بسهم لفوق).',
+        'انزلي في القائمة واختاري «إضافة إلى الشاشة الرئيسية».',
+        'دوسي «إضافة» في أعلى الشاشة.']
+  };
+  if (/Android/i.test(ua)) return {
+    title: en ? 'Chrome on Android' : 'كروم على الأندرويد',
+    steps: en ? ['Tap the three dots at the top of the browser.',
+      'Choose "Install app" or "Add to Home screen".',
+      'Confirm "Install".']
+      : ['دوسي على النقط التلاتة في أعلى المتصفح.',
+        'اختاري «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».',
+        'أكدي «تثبيت».']
+  };
+  return {
+    title: en ? 'Your browser' : 'متصفحك',
+    steps: en ? ['Look for the install icon in the address bar, or open the browser menu.',
+      'Choose "Install app" or "Add to Home screen".']
+      : ['دوري على أيقونة التثبيت في شريط العنوان، أو افتحي قائمة المتصفح.',
+        'اختاري «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».']
+  };
+}
+function installStrip() {
+  if (isStandalone() || db.settings.installDismissed) return '';
+  return '<div class="install-strip">' +
+    '<span class="is-ico">' + I.install + '</span>' +
+    '<span class="is-txt">' + t('installTitle') + '</span>' +
+    '<button class="btn small is-btn" data-act="installNow">' + t('installBtn') + '</button>' +
+    '<button class="is-x" data-act="dismissInstall" aria-label="' + esc(t('dismiss')) + '">' + I.close + '</button>' +
+    '</div>';
+}
+function openInstallHelp() {
+  var p = platformSteps();
+  $('#sheetRoot').innerHTML = '<div class="sheet-backdrop" data-act="sheetClose"></div>' +
+    '<div class="sheet" role="dialog" aria-modal="true" aria-label="' + esc(t('installHelpTitle')) + '">' +
+    '<div class="sheet-grab"></div><div class="sheet-head"><div><div class="sheet-title">' + esc(t('installHelpTitle')) + '</div>' +
+    '<div class="sheet-sub">' + esc(p.title) + '</div></div>' +
+    '<button class="sheet-close" data-act="sheetClose" aria-label="' + esc(t('dismiss')) + '">' + I.close + '</button></div>' +
+    '<ol class="steps">' + p.steps.map(function (s, i) {
+      return '<li><b>' + (i + 1) + '</b><span>' + esc(s) + '</span></li>';
+    }).join('') + '</ol>' +
+    '<button class="btn block" data-act="sheetClose" style="margin-top:20px">' + t('installHelpDone') + '</button></div>';
+  document.body.style.overflow = 'hidden';
+  pushOverlay();
+}
+function doInstall() {
+  if (deferredPrompt) {
+    var p = deferredPrompt;
+    deferredPrompt = null;
+    try { p.prompt(); } catch (e) { openInstallHelp(); return; }
+    if (p.userChoice && p.userChoice.then) {
+      /* accepted or declined: either way she has seen it, so it never nags again */
+      p.userChoice.then(function () {
+        db.settings.installDismissed = true; save(); render();
+      }).catch(function () { });
+    }
+    return;
+  }
+  openInstallHelp();
+}
+function pushOverlay() {
+  try { history.pushState({ overlay: 1, v: view }, '', '#' + view); overlayPushed++; } catch (e) { }
+}
+function closeOverlay() {
+  if (overlayPushed > 0) { history.back(); return; }
+  closeSheet();
+  if (flareOpen) closeFlare();
+}
+function isSheetOpen() { var r = $('#sheetRoot'); return !!(r && r.innerHTML.trim()); }
+
 /* ---------- events ---------- */
 document.addEventListener('click', function (e) {
   var regionEl = e.target.closest ? e.target.closest('[data-region]') : null;
@@ -1406,6 +1499,7 @@ document.addEventListener('click', function (e) {
     case 'deleteAll': askDelete(); break;
     case 'deleteConfirmed': deleteEverything(); break;
     case 'dismissInstall': db.settings.installDismissed = true; save(); render(); break;
+    case 'installNow': doInstall(); break;
     case 'set':
       field = el.getAttribute('data-field'); val = parseInt(el.getAttribute('data-val'), 10);
       k = today();
@@ -1445,9 +1539,9 @@ document.addEventListener('click', function (e) {
       if (db.body[today()]) delete db.body[today()][rid3];
       save(); closeSheet(); render();
       break;
-    case 'sheetClose': closeSheet(); break;
+    case 'sheetClose': closeOverlay(); break;
     case 'flareOpen': openFlare(); break;
-    case 'flareClose': closeFlare(); break;
+    case 'flareClose': closeOverlay(); break;
     case 'breathToggle': if (breath.on) stopBreath(); else startBreath(); break;
     case 'restToggle':
       var rp = $('#restPanel'); if (rp) rp.style.display = rp.style.display === 'none' ? 'block' : 'none';
@@ -1460,7 +1554,7 @@ document.addEventListener('click', function (e) {
     case 'urgentToggle':
       var up = $('#urgentPanel'); if (up) up.style.display = up.style.display === 'none' ? 'block' : 'none';
       break;
-    case 'contactSettings': closeFlare(); setView('settings'); break;
+    case 'contactSettings': closeFlare(); overlayPushed = 0; setView('settings'); break;
   }
 });
 document.addEventListener('input', function (e) {
@@ -1473,7 +1567,7 @@ document.addEventListener('input', function (e) {
   }
 });
 document.addEventListener('keydown', function (e) {
-  if (e.key === 'Escape') { closeSheet(); if (flareOpen) closeFlare(); }
+  if (e.key === 'Escape') { closeOverlay(); }
 });
 
 /* ---------- v2 handlers ---------- */
@@ -1482,7 +1576,11 @@ document.addEventListener('click', function (e) {
   if (!el) return;
   var act = el.getAttribute('data-act');
   var k = today();
-  if (act === 'back') { setView(view === 'more' ? 'home' : 'more'); return; }
+  if (act === 'back') {
+    if (navDepth > 0) { history.back(); return; }
+    setView(view === 'more' ? 'home' : 'more', true);
+    return;
+  }
   if (act === 'addQ') {
     var qi = $('#qInput'); if (qi && qi.value.trim()) { db.questions.push(qi.value.trim()); save(); render(); }
     return;
@@ -1541,16 +1639,44 @@ document.addEventListener('input', function (e) {
 
 /* ---------- boot ---------- */
 applySettings();
-var initial = (location.hash || '').replace('#', '');
-if (VIEWS.indexOf(initial) >= 0) view = initial;
+function hashView() {
+  var v = (location.hash || '').replace('#', '');
+  return VIEWS.indexOf(v) >= 0 ? v : 'home';
+}
+var initial = hashView();
+try {
+  if (initial !== 'home') {
+    /* deep link or refresh: keep a root entry underneath so Back never drops her out of the app */
+    history.replaceState({ v: 'home' }, '', '#home');
+    history.pushState({ v: initial }, '', '#' + initial);
+    navDepth = 1;
+  } else {
+    history.replaceState({ v: 'home' }, '', '#home');
+  }
+} catch (e) { }
+view = initial;
 render();
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function () {
     navigator.serviceWorker.register('sw.js').catch(function () { });
   });
 }
-window.addEventListener('hashchange', function () {
-  var v = (location.hash || '').replace('#', '');
-  if (VIEWS.indexOf(v) >= 0 && v !== view) { view = v; render(); }
+window.addEventListener('beforeinstallprompt', function (e) {
+  e.preventDefault();
+  deferredPrompt = e;
+  if (view === 'home' && !db.settings.installDismissed && !isStandalone()) render();
+});
+window.addEventListener('appinstalled', function () {
+  deferredPrompt = null;
+  db.settings.installDismissed = true; save();
+  render();
+  toast(t('installDone'));
+});
+window.addEventListener('popstate', function () {
+  if (flareOpen) { overlayPushed = Math.max(0, overlayPushed - 1); closeFlare(); return; }
+  if (isSheetOpen()) { overlayPushed = Math.max(0, overlayPushed - 1); closeSheet(); return; }
+  if (navDepth > 0) navDepth--;
+  var v = hashView();
+  if (v !== view) { view = v; render(); window.scrollTo(0, 0); }
 });
 })();
