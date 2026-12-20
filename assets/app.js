@@ -388,7 +388,7 @@ Object.keys(EXTRA).forEach(function (l) { Object.keys(EXTRA[l]).forEach(function
 var DEF = { v: 1, onboarded: false, days: {}, body: {}, flares: [], factors: {}, helped: {},
   questions: [], meds: [], visits: [], settings: {
   lang: 'ar', scale: 1, contrast: false, theme: 'light', motion: true,
-  contact: { name: '', phone: '' }, installDismissed: false
+  contact: { name: '', phone: '' }, installDismissed: false, installSeen: false
 } };
 var db = load();
 var view = 'home';
@@ -1420,7 +1420,7 @@ function platformSteps() {
   };
 }
 function installStrip() {
-  if (isStandalone() || db.settings.installDismissed) return '';
+  if (isStandalone() || db.settings.installDismissed || !installFirstRun) return '';
   return '<div class="install-strip">' +
     '<span class="is-ico">' + I.install + '</span>' +
     '<span class="is-txt">' + t('installTitle') + '</span>' +
@@ -1639,6 +1639,9 @@ document.addEventListener('input', function (e) {
 
 /* ---------- boot ---------- */
 applySettings();
+/* the install strip belongs to the very first open; after that it lives in settings only */
+var installFirstRun = !db.settings.installSeen;
+try { db.settings.installSeen = true; localStorage.setItem(DB_KEY, JSON.stringify(db)); } catch (e) { }
 function hashView() {
   var v = (location.hash || '').replace('#', '');
   return VIEWS.indexOf(v) >= 0 ? v : 'home';
